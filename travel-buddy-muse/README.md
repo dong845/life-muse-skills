@@ -1,6 +1,6 @@
 # travel-buddy-muse — the travel-buddy skill, adapted for Muse
 
-Version 0.2, Muse-native. A Markdown-only adaptation of
+Version 0.2.1, Muse-native. A Markdown-only adaptation of
 [dong845/travel-buddy](https://github.com/dong845/travel-buddy) (v3.0.0, commit
 `3b7e8ed`, MIT) for Muse. It decides where to go before planning what to do:
 candidates with hard filters and rejected options with reasons, then a quick
@@ -8,6 +8,26 @@ draft the traveller can accept or reject, then a full sourced day-by-day plan
 checked by independent checkers. Browse, never buy.
 
 ## Changelog
+
+### v0.2.1 — destination-first polish
+
+- **Destination recommendation as the starting point.** No destination, only
+  a region, or a budget and dates now defaults to discovery, never an
+  itinerary. The candidate pool is built explicitly from saved signals:
+  wishlist and island-wishlist preferences, visited journal as diversity
+  context, never-recommend hard filters, stated tastes, season and month
+  fit, and monthly place suggestions as one candidate source.
+- **Complete-plan coverage checklist.** Transport, lodging, days, meals,
+  reservations, budget basis, entry, payment, connectivity, emergency and
+  health, weather, packing constraints, last return leg, and booking order
+  are walked before a plan is called complete; anything missing is named.
+- **Muse tool routing and presentation.** Flight, hotel, place, weather,
+  map, and document capabilities are searched for and used first, with live
+  provider verification; shortlists, options, maps, and day plans are
+  presented as rich cards or widgets with evidence behind them in the space.
+- **Travel-day check-in.** An optional check-in at a useful time on the
+  travel day, with route and first hour rechecked that morning.
+
 
 ### v0.2 — Muse-native, from the start
 
@@ -34,7 +54,8 @@ rather than ported first and optimized later.
   destination choices as tappable options or cards, map presentation, and
   calendar delivery for decided items.
 
-See `references/muse-native.md` for the full v0.2 procedure.
+See `references/muse-native.md` for the full v0.2 procedure, including the
+v0.2.1 destination-first and complete-plan sections.
 
 ## What changed for Muse
 

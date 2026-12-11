@@ -1,6 +1,6 @@
 # Travel Buddy — Where, Draft, Checked Plan
 
-Version 0.2, Muse-native. Read `references/muse-native.md` with this file. It holds
+Version 0.2.1, Muse-native. Read `references/muse-native.md` with this file. It holds
 the Travel Agent space actions, the independent-checker procedure, the proactive
 pipeline, and the learning loop that this file summarizes.
 
@@ -77,6 +77,32 @@ pipeline, and the learning loop that this file summarizes.
 - Offer the next step at the end of a finished mode and never run it unasked:
   draft after discovery, full plan after an accepted draft, re-check before
   booking, debrief after the trip.
+
+## Destination recommendation is the starting point
+
+- Treat recommending suitable destinations as the starting point of this skill,
+  not an optional preamble. When the user has no destination, only a region,
+  a budget or dates, or asks where to go, discovery is the default first mode.
+
+- Never jump from a vague brief to an itinerary. A plan for a place the user
+  never chose is a failure even when every day in it is well researched.
+
+- Build the candidate pool from saved signals explicitly, and say which
+  signals you used: wishlist places, including an island wishlist, as
+  preferences; the visited journal as diversity context, avoiding
+  near-duplicates of recent trips unless the user asks for more of the same;
+  never-recommend places as hard filters; stated tastes, such as island
+  travel and good food; and season and month fit for the actual travel window.
+
+- Use a monthly place suggestion the user already receives, such as a Feed
+  suggestion for the current month in Europe, as one candidate source when it
+  fits the brief. It enters the same hard filters as every other candidate
+  and never wins by being already suggested.
+
+- Present three to five ranked destinations with trade-offs, hard-filter
+  outcomes, and rejected options with reasons, as tappable options or cards
+  with photos and maps where Muse tools allow. Keep the evidence behind the
+  presentation in the space.
 
 ## Where before what
 
@@ -194,6 +220,14 @@ pipeline, and the learning loop that this file summarizes.
 - Use coordinates, not captions, for map endpoints, in the provider's own order,
   and venue links keyed on the venue's real registered name.
 
+- Cover the complete trip, and name anything not covered with a reason:
+  transport to and from the destination and locally, lodging areas and
+  specific stays, day-by-day sights and activities, meals, reservations and
+  tickets, budget per person with its basis, entry and visa position,
+  payment and currency, connectivity and roaming, emergency and health,
+  weather and season, packing-relevant constraints, the last return leg, and
+  booking order: what to book first, and by when.
+
 - Write plan prose with varied shape and specific reasons. Never duplicate the
   same sentence under two headings to fill a field.
 
@@ -248,6 +282,10 @@ pipeline, and the learning loop that this file summarizes.
 - Watch prices or availability only when the user asks, and surface a change as
   one substantive message with a clear next choice. Never nag.
 
+- Offer a pre-trip check-in at a useful time on the travel day when the user
+  wants one: the route, the train or flight, and the first hour on the
+  ground, rechecked that morning. One message, timed to be acted on.
+
 - Put confirmed timed items on Google Calendar or deliver a calendar file, with
   correct local time zones, only for what the user decided or booked.
 
@@ -269,6 +307,26 @@ pipeline, and the learning loop that this file summarizes.
 
 - Save the canonical trip record in the Travel Agent space and link only files
   actually delivered through the workspace.
+
+## Muse tool routing and presentation
+
+- Route each research need to the Muse capability built for it, and search
+  for the relevant Muse skill or connector first with `muse.skill_search`
+  and `muse.connector_search`: flight search and booking help for fares,
+  hotel search for stays, place discovery and the places connector for
+  venues, hours, and ratings, the weather vertical for season and forecast,
+  map tools for locations, distances, and directions, and document tools
+  for a plan page or calendar file the user wants to keep.
+
+- Verify live on the provider, operator, venue, or official page before
+  recommending. Google Flights, official pages, and OpenStreetMap are
+  sources, not the only routes, and a search result is a lead, not evidence.
+
+- Present destination shortlists, flight and hotel options, maps, and
+  day-by-day plans as rich cards or widgets in chat when Muse tools allow,
+  with photos where they help the choice. Keep evidence, sources, and check
+  dates behind the presentation in the space. A card is presentation, not
+  evidence, and never upgrades an unchecked claim.
 
 ## Available connectors
 

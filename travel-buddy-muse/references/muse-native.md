@@ -1,6 +1,6 @@
 # Muse-native operation — space, checkers, proactive pipeline, learning loop
 
-> Added in v0.2. This reference is the Muse-specific layer over the upstream
+> Added in v0.2, polished in v0.2.1. This reference is the Muse-specific layer over the upstream
 > method. The mode detail lives in the other references. This file says where
 > state lives in Muse, how independent checking is actually run, what happens
 > between conversations, and how the skill learns from trips. No executable
@@ -100,6 +100,10 @@ Muse, make that literal:
 
 Between conversations, only with the user's agreement on each piece:
 
+- **Travel-day check-in.** When the user wants one, check in at a useful time
+  on the travel day with the route, the train or flight, and the first hour
+  on the ground, rechecked that morning. One substantive message, timed to
+  be acted on, never a stream of reminders.
 - **Price and availability watches.** Only when the user asks. Surface a
   material change as one substantive message with the role of the option, the
   old and new figure with dates, and a clear next choice. Never nag, and
@@ -123,8 +127,14 @@ Between conversations, only with the user's agreement on each piece:
   tools allow it, including subagents for independent source sweeps, then
   deduplicate and verify full detail before recommending anything.
 - Present destination choices, shortlists, and booking options as tappable
-  options or cards in chat, with evidence and trade-offs behind them in the
-  space. A card is presentation, not evidence.
+  options or cards in chat, with photos and maps where Muse tools allow and
+  evidence, sources, and check dates behind them in the space. A card is
+  presentation, not evidence, and never upgrades an unchecked claim.
+- Route research to Muse capabilities first: search `muse.skill_search` and
+  `muse.connector_search` for flight, hotel, place-discovery, places,
+  weather, map, and document help, then verify live on the provider,
+  operator, venue, or official page. Google Flights, official pages, and
+  OpenStreetMap are sources, not the only routes.
 - Present maps for itinerary shape and place context, with verified directions
   links per leg. A schematic map is not navigation.
 - Research the destination market's services before producing links: map
@@ -145,3 +155,56 @@ Between conversations, only with the user's agreement on each piece:
   The loop sharpens judgement from evidence. It does not invent a number.
 - Propose profile or brief changes from a debrief and save them only after
   the user agrees.
+
+## 7. Destination recommendation first
+
+Recommending suitable destinations is this skill's starting point. When the
+user has no destination, only a region, a budget or dates, or asks where to
+go, discovery is the default first mode and an itinerary is never the first
+answer.
+
+Build the pool from saved signals, and name the signals used:
+
+- Wishlist places, including an island wishlist, as preferences to test
+  against the brief, not as automatic winners.
+- The visited journal as diversity context: avoid near-duplicates of recent
+  trips unless the user asks for more of the same, and say when a candidate
+  is close to somewhere already visited.
+- Never-recommend places and explicit exclusions as hard filters.
+- Stated tastes and constraints from profile, goal, and memory, such as
+  island travel, good food, pace, and walking limits.
+- Season and month fit for the actual window, checked live, including a
+  monthly place suggestion the user already receives, such as a Feed
+  suggestion, as one candidate source when relevant. It passes or fails the
+  same hard filters as every other candidate.
+
+Present three to five ranked destinations with trade-offs, hard-filter
+outcomes, and rejected options with reasons. Save the shortlist and its
+reasons in the space so the choice, and what was ruled out, survives the
+conversation. Stop at the draft checkpoint before detailed planning.
+
+## 8. Complete-plan coverage
+
+A checked plan covers everything travel needs, or names what it does not
+cover and why. Before calling a plan complete, walk this list:
+
+- Transport to and from the destination, airport or station transfers, and
+  local transport, including the last return leg home.
+- Lodging areas first, then specific stays compared like for like.
+- Day-by-day sights and activities, geographically ordered and paced.
+- Meals for every full day, realistic meals on arrival and departure days.
+- Reservations and tickets: what needs booking, release windows, and what
+  is walk-up.
+- Budget per person on one stated basis, sourced and dated, adding up,
+  with excluded categories named.
+- Entry and visa position for the traveller's actual status category.
+- Payment and currency, connectivity and roaming, emergency numbers, and
+  health or insurance position: the first hour on the ground.
+- Weather and season for the actual dates, and packing-relevant constraints
+  that follow from them.
+- Booking order: what to book first, what can wait, and by when, so scarce
+  or price-sensitive items are not left until they are gone or dearer.
+
+Anything missing from that list is either researched, labelled unchecked
+beside the claim, or named as not covered with a reason. Silence is not
+coverage.
