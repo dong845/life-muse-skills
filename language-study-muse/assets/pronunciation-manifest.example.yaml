@@ -1,0 +1,25 @@
+# Pronunciation manifest — one entry per Listen item, learner-inspectable.
+# Audio is correct, sourced, or silent. See references/pronunciation-protocol.md.
+items:
+  - text: "goed"                 # exact text as displayed, articles included
+    language: "nl"
+    variety: "Netherlands Dutch"
+    ipa: "/ɣut/"                 # dictionary-checked, stress/neutralisation included
+    audio_source: "native recording"   # native recording | device TTS | none
+    source: "Wikimedia Commons / Dutch Wiktionary file page (URL)"
+    speaker: ""                  # named speaker, or "not named on source page"
+    licence: ""                  # e.g. CC BY-SA, with attribution text if required
+    verified_date: ""
+    verified_method: "source-page check + dictionary cross-check"
+    status: "verified native"    # verified native | device-voice only | no verified audio
+  - text: ""
+    language: ""
+    variety: ""
+    ipa: ""
+    audio_source: "none"
+    source: ""
+    speaker: ""
+    licence: ""
+    verified_date: ""
+    verified_method: ""
+    status: "no verified audio"  # honest label; Listen control removed or disabled

@@ -1,0 +1,6 @@
+name: "language_study_muse"
+title: "Language Study for Muse"
+description: "Learn any language with Muse as an expert tutor: profile-first intake and honest diagnosis, a level-based curriculum, short daily lessons, a passive-to-active vocabulary system, four-skills practice with correction, and a strict pronunciation-correctness protocol (native recordings with provenance, never a wrong-language voice)."
+category: "Learning"
+include_in_prompt: false
+version: "0.1.0"

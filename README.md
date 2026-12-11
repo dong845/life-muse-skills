@@ -18,6 +18,14 @@ goals, and scheduled work.
   a sourced day-by-day plan checked by five independent checkers and two
   auditors. Browse, never buy. Markdown-only: no executable scripts are included.
 
+- [language-study-muse](language-study-muse/) — v0.1, Muse-native. A general
+  language-study skill for any learner and target language: profile-first
+  intake and honest per-skill diagnosis, level-based curriculum, short daily
+  lessons, passive-to-active vocabulary, correction with L1-transfer patterns,
+  and a strict pronunciation-correctness protocol (native recordings with
+  provenance, never a wrong-language voice). Markdown-only: no executable
+  scripts are included.
+
 More Muse-adapted skills will be added here over time.
 
 ## Licence

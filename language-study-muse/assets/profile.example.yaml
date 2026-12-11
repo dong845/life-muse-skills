@@ -1,0 +1,32 @@
+# Example learner profile. Save a real one only with explicit consent.
+# Never add document numbers, passwords, payment details, or exact home address.
+mother_tongue: ""
+other_languages_known: []
+targets:
+  - language: ""
+    variety: ""            # e.g. Netherlands Dutch, General American English
+    framework: "CEFR"      # or HSK / JLPT / TOPIK / ACTFL where that is the honest scale
+    level_per_skill:       # estimates with evidence, never invented exam scores
+      listening: ""
+      speaking: ""
+      reading: ""
+      writing: ""
+      vocabulary: ""
+      grammar: ""
+      pronunciation: ""
+    goals_contexts: []     # work, study, daily life, family, exam, travel
+    pain_points: []        # e.g. passive vocabulary vanishing, speaking freeze
+    next_milestone: ""
+schedule:
+  minutes_per_day: null
+  days_per_week: null
+  preferred_time: ""
+  reminders_agreed: false
+preferences:
+  correction_intensity: "" # fluency-first / accuracy-first / mixed, named per activity
+  l1_glosses: true
+  topics_love: []
+  topics_avoid: []
+device:
+  target_language_voices_installed: []
+  microphone_available: null
