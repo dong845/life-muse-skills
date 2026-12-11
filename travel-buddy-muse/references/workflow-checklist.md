@@ -54,3 +54,22 @@ rest unchecked.
 - Calendar items only for decided or booked facts, with correct time zones.
 - Browse, never buy: nothing booked, paid, or sent without explicit approval.
 - Re-check offered before booking. Debrief asked once after the trip.
+
+## Traveller experience (space and chat)
+
+- Stage labelled in plain words, with the one next action offered, never
+  run unasked. Nothing implies a booking the traveller did not make.
+- Every Discover candidate has "Make this a trip"; promoting creates one
+  linked draft trip with destination, month, rationale, trade-offs, and
+  unchecked items carried over, candidate marked promoted, links both
+  ways, no duplicate on a second tap, rejected candidates not promotable
+  without relaxing a named constraint.
+- Editing opens at the item, focused and identified; save and cancel
+  restore scroll position; chat edits and space edits agree immediately.
+- Every section, status, and field carries its plain-language explainer
+  (`space-ux.md` §4); verification states sit beside claims; numbers show
+  their basis; status is never colour-only.
+- Cross-links resolve: candidate↔trip, trip↔profile, trip↔wishlist/journal,
+  itinerary↔checklist/budget; dashboard next-actions and chat links land
+  on the exact item; breadcrumbs and back links preserve position.
+- Journey works at phone width with thumb-reachable primary actions.

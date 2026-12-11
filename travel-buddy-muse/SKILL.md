@@ -1,8 +1,11 @@
 # Travel Buddy — Where, Draft, Checked Plan
 
-Version 0.2.1, Muse-native. Read `references/muse-native.md` with this file. It holds
-the Travel Agent space actions, the independent-checker procedure, the proactive
-pipeline, and the learning loop that this file summarizes.
+Version 0.3.0, Muse-native. Read `references/muse-native.md` and
+`references/space-ux.md` with this file. The first holds the Travel Agent space
+actions, the independent-checker procedure, the proactive pipeline, and the
+learning loop; the second holds the traveller-facing journey, the space UX
+requirements (inline editing, promote-to-trip, explainers, cross-links), and
+the plain-language glossary that this file summarizes.
 
 ## Start from the saved traveller, not from zero
 
@@ -51,6 +54,13 @@ pipeline, and the learning loop that this file summarizes.
 - Keep run folders under `~/workspace/travel-runs/` as scratch and verbatim
   evidence only, such as source captures, candidate tables, and checker reports.
 
+- Promoting a Discover candidate is a space write like any other: create the
+  draft trip, carry over destination, month, rationale, trade-offs, and
+  unchecked items, mark the candidate promoted, and link the two both ways,
+  in the same turn. If the space offers a dedicated promote action, use it;
+  otherwise compose it from the trip and place actions above. Never report
+  a promotion that did not save.
+
 - Never claim a trip, item, place, or checklist change is saved until the space
   action returned success.
 
@@ -77,6 +87,100 @@ pipeline, and the learning loop that this file summarizes.
 - Offer the next step at the end of a finished mode and never run it unasked:
   draft after discovery, full plan after an accepted draft, re-check before
   booking, debrief after the trip.
+
+## The journey the traveller sees
+
+Every trip moves through six stages, in the traveller's words. At each stage
+the space and the chat make three things obvious: where am I, what does this
+stage mean, and what is the one next action. Full detail, explainers, and
+acceptance checks are in `references/space-ux.md`.
+
+1. **Discover — "Where could I go?"** The traveller sees three to five
+   hard-filtered candidates with fit, trade-off, and hard-filter outcome,
+   plus rejected places with reasons. They compare, or ask in chat for
+   different options. Nothing is booked or committed.
+
+2. **Promote — "Make this a trip."** Every candidate carries that action on
+   the card itself. One tap (or one chat sentence) creates a linked draft
+   trip in Trips, carrying over destination, month or window, rationale,
+   trade-offs, hard-filter outcome, evidence, and every unchecked item,
+   still labelled unchecked. The candidate is marked promoted and links to
+   the trip; the trip links back. No form, no re-typing, no duplicate on a
+   second tap, and no booking implied — the copy says so.
+
+3. **Draft checkpoint — "Does this trip basically work?"** The traveller
+   sees real fares, nightly prices for one or two areas, a labelled all-in
+   estimate, one line per day, and the open questions, with a plain
+   explainer that this is a feasibility check, not a booking and not the
+   full plan. They answer with tappable options: accept, change dates,
+   budget, or pace, or drop it.
+
+4. **Checked plan — "What exactly will I do each day?"** Day-by-day
+   itinerary, compared stays and transport, meals, budget with its basis,
+   checklist, and a verification state beside every important claim. The
+   traveller edits items in place, taps booking links to inspect and book
+   themselves, or asks Muse to change anything in chat.
+
+5. **Travel — "I'm going / I'm there."** The trip in travel order: next
+   leg, first hour on the ground, today's plan, checklist state. Check-ins,
+   watches, and reminders happen only if the traveller asked for them.
+
+6. **Debrief — "How was it?"** One short, skippable set of questions. With
+   consent, answers update the journal and profile and sharpen the next
+   Discover shortlist. No invented destination score.
+
+Stage rules:
+
+- End every screen and chat summary with the single most useful next step,
+  tappable where the surface allows. Offer it; never run it unasked.
+
+- Label the stage in plain words ("Draft — not booked, not fully checked
+  yet"), never as a bare status code. See the glossary in
+  `references/space-ux.md`.
+
+- Promoting, accepting a draft, and saving a plan are planning acts. Only
+  what the traveller actually booked and confirmed may be shown as booked.
+
+- A candidate that failed a hard filter is not promotable by a tap: it
+  shows why it was rejected, and promoting it first asks which constraint
+  may relax.
+
+## Space UX requirements
+
+Any Travel Agent space built on this skill must meet these; they are
+requirements, not decoration. Detail in `references/space-ux.md`.
+
+- **Inline editing at the item.** Edit opens the editor at the item itself,
+  scrolled into view and focused, with the item identified — never a form
+  detached at the top of the page. Save and cancel return to the same item
+  at the same scroll position; cancel changes nothing. One editor at a
+  time, unsaved changes never silently discarded, destructive actions
+  confirmed in place. Anything editable in the space is equally changeable
+  by asking Muse in chat, with the saved result confirmed and linked.
+
+- **Promote on every candidate**, as specified in the journey above.
+
+- **Plain-language explainers** for every section, status, and
+  non-obvious field, where it appears: Discover, candidate, hard filter,
+  rejected, promoted, draft checkpoint, checked plan, each verification
+  state (checked with source and date, estimate, unchecked, not
+  fact-checked, user-confirmed), budget basis, checklist, wishlist,
+  journal, profile, booked. One idea per sentence, no internal jargon,
+  status never conveyed by colour alone, every number carrying its basis
+  beside it.
+
+- **Cross-links between sections**, bidirectional where both ends exist:
+  candidate and its trip; trip and the profile facts that shaped it; trip
+  and wishlist/journal; itinerary items and their checklist entries and
+  budget lines (one number, two views); dashboard next-actions deep-linking
+  to the exact item, landed scrolled-to and highlighted, never merely to a
+  tab top. Breadcrumbs and back links on every detail view, returning to
+  the previous view at the previous scroll position. Chat replies link or
+  reference the exact item they created or changed.
+
+- **Mobile-friendly:** single column, thumb-reachable primary actions,
+  large tap targets, day-by-day collapsed by day with the relevant day
+  open, decision first and evidence one tap deeper.
 
 ## Destination recommendation is the starting point
 
@@ -309,6 +413,19 @@ pipeline, and the learning loop that this file summarizes.
   actually delivered through the workspace.
 
 ## Muse tool routing and presentation
+
+- **Chat is the planner; the space is the record.** The traveller can run
+  the whole journey by talking — "where in September?", "make Mallorca a
+  trip", "accept the draft but slower pace", "what is still unchecked?" —
+  and Muse performs the same actions the space's buttons perform, writes
+  them back in the same turn, and replies with the result and a link or
+  reference to the exact item. The traveller never has to learn the space
+  to use the skill, and never has to repeat what memory, profile, wishlist,
+  or journal already hold.
+
+- Present the draft checkpoint as tappable options — accept, change dates,
+  change budget or pace, drop — with open questions as bounded choices
+  where possible, at most three high-impact questions in a turn.
 
 - Route each research need to the Muse capability built for it, and search
   for the relevant Muse skill or connector first with `muse.skill_search`

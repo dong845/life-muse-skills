@@ -39,3 +39,20 @@
 - If nothing survives, stop before ranking. Name the conflicting constraints
   and ask which may relax. Conditional options are labelled possible only if
   that constraint changes.
+
+## Promote: candidate to draft trip
+
+- Every candidate shown to the traveller carries a "Make this a trip"
+  action on the card, and the same result is available in chat ("make the
+  Mallorca one a trip"). One tap or one sentence creates a linked draft
+  trip; no form and no re-typing destination or month.
+- Carry over destination, month or window, rationale, trade-offs,
+  hard-filter outcome, evidence with dates, and every unchecked item,
+  still labelled unchecked. Promotion never upgrades a claim.
+- Mark the candidate promoted, link candidate and trip both ways, land the
+  traveller on the new draft trip with a one-line explanation and the next
+  step (the draft checkpoint), and state that nothing is booked.
+  Promoting again opens the existing trip; it never duplicates it.
+- A rejected candidate shows its hard-filter reason and is not promotable
+  until the traveller says which constraint may relax.
+- Full journey and space requirements: `space-ux.md`.

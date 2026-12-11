@@ -12,11 +12,13 @@ goals, and scheduled work.
   only, no fabricated experience, no invented match scores. Markdown-only:
   no executable scripts are included.
 
-- [travel-buddy-muse](travel-buddy-muse/) — v0.2, Muse-native. A travel decision
+- [travel-buddy-muse](travel-buddy-muse/) — v0.3, Muse-native. A travel decision
   skill, adapted from [dong845/travel-buddy](https://github.com/dong845/travel-buddy)
-  v3.0.0. Where before what: hard-filtered destinations, a draft checkpoint, then
-  a sourced day-by-day plan checked by five independent checkers and two
-  auditors. Browse, never buy. Markdown-only: no executable scripts are included.
+  v3.0.0. Where before what: hard-filtered destinations, one-tap promote to a
+  draft trip, a draft checkpoint, then a sourced day-by-day plan checked by
+  five independent checkers and two auditors, in a space with inline editing,
+  plain-language explainers, and cross-linked sections. Browse, never buy.
+  Markdown-only: no executable scripts are included.
 
 - [language-study-muse](language-study-muse/) — v0.1, Muse-native. A general
   language-study skill for any learner and target language: profile-first

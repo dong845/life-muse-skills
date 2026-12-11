@@ -1,6 +1,6 @@
 # travel-buddy-muse — the travel-buddy skill, adapted for Muse
 
-Version 0.2.1, Muse-native. A Markdown-only adaptation of
+Version 0.3.0, Muse-native. A Markdown-only adaptation of
 [dong845/travel-buddy](https://github.com/dong845/travel-buddy) (v3.0.0, commit
 `3b7e8ed`, MIT) for Muse. It decides where to go before planning what to do:
 candidates with hard filters and rejected options with reasons, then a quick
@@ -8,6 +8,35 @@ draft the traveller can accept or reject, then a full sourced day-by-day plan
 checked by independent checkers. Browse, never buy.
 
 ## Changelog
+
+### v0.3.0 — traveller-experience refactor
+
+- **The journey, in the traveller's words.** Discover → Promote ("Make this
+  a trip") → Draft checkpoint → Checked plan → Travel → Debrief, with what
+  the traveller sees and does at each stage, one obvious next action, and
+  plain stage labels. New reference: `references/space-ux.md`.
+- **Promote-to-trip.** Every Discover candidate carries a "Make this a
+  trip" action (and a chat equivalent) that creates a linked draft trip in
+  one tap, carrying over destination, month, rationale, trade-offs,
+  hard-filter outcome, and unchecked items still labelled unchecked. The
+  candidate is marked promoted, links run both ways, a second tap opens
+  the existing trip, rejected candidates are not promotable without
+  relaxing a named constraint, and nothing implies a booking.
+- **Space UX requirements.** Inline editing at the item (scroll-to and
+  focus, save/cancel restore position, never an edit form at the page
+  top), plain-language explainers for every section, status, and field
+  (draft checkpoint, verification states, unchecked, hard filters, budget
+  basis, booked), cross-links between candidate, trip, profile, wishlist,
+  journal, itinerary, checklist, and budget, dashboard next-actions
+  deep-linking to exact items, breadcrumbs and back links, and
+  mobile-friendly layout — with acceptance checks to walk before a space
+  is called ready.
+- **Chat as planner.** The whole journey is runnable by talking, with
+  tappable draft-checkpoint options, live verification routed to Muse's
+  flight, hotel, place, weather, and map capabilities, opt-in watches and
+  trip-tied reminders, and the debrief learning loop. Core rules unchanged:
+  hard-filter discovery, draft checkpoint, independent checkers, honest
+  unchecked labels, browse-never-buy.
 
 ### v0.2.1 — destination-first polish
 
@@ -55,7 +84,9 @@ rather than ported first and optimized later.
   calendar delivery for decided items.
 
 See `references/muse-native.md` for the full v0.2 procedure, including the
-v0.2.1 destination-first and complete-plan sections.
+v0.2.1 destination-first and complete-plan sections, and
+`references/space-ux.md` for the v0.3.0 traveller journey and space UX
+requirements.
 
 ## What changed for Muse
 

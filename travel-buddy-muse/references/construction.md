@@ -60,3 +60,17 @@
   services are available there before shipping Google links.
 - A full-day route claim requires every intermediate stop as a waypoint.
   Otherwise label the button as the primary leg it actually shows.
+
+## Presenting the draft and the plan
+
+- Present the draft checkpoint as tappable options — accept, change dates,
+  change budget or pace, drop — with a plain explainer that it is a
+  feasibility check, not a booking and not the full plan. Open questions
+  are bounded choices where possible, at most three in a turn.
+- Every status in the plan (checked with source and date, estimate,
+  unchecked, user-confirmed, booked) is explained in plain language where
+  it first appears and shown beside the claim it describes, never by
+  colour alone. Only what the traveller booked and confirmed is "booked".
+- Itinerary items edit in place in the space and by chat request, with the
+  same result; checklist entries and budget lines link to the items they
+  belong to. See `space-ux.md`.

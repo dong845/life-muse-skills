@@ -1,6 +1,6 @@
 # Muse-native operation — space, checkers, proactive pipeline, learning loop
 
-> Added in v0.2, polished in v0.2.1. This reference is the Muse-specific layer over the upstream
+> Added in v0.2, polished in v0.2.1, traveller journey and space UX added in v0.3.0 (see `space-ux.md`). This reference is the Muse-specific layer over the upstream
 > method. The mode detail lives in the other references. This file says where
 > state lives in Muse, how independent checking is actually run, what happens
 > between conversations, and how the skill learns from trips. No executable
@@ -208,3 +208,48 @@ cover and why. Before calling a plan complete, walk this list:
 Anything missing from that list is either researched, labelled unchecked
 beside the claim, or named as not covered with a reason. Silence is not
 coverage.
+
+## 9. The traveller journey and promote-to-trip (v0.3.0)
+
+The method stages are presented to the traveller as one journey:
+Discover → Promote ("Make this a trip") → Draft checkpoint → Checked plan →
+Travel → Debrief. `references/space-ux.md` is the full specification: what
+the traveller sees and does at each stage, the plain-language glossary, and
+the acceptance checks. The operational points for Muse:
+
+- Chat is the planner and the space is the record. Every button in the
+  space has a chat equivalent ("make the Mallorca one a trip", "accept the
+  draft but slower pace", "what is still unchecked?"), and every chat
+  action writes back to the space in the same turn and replies with a link
+  or reference to the exact item.
+- Promoting a candidate creates a linked draft trip carrying over
+  destination, month or window, rationale, trade-offs, hard-filter outcome,
+  evidence, and unchecked items still labelled unchecked; the candidate is
+  marked promoted and the two link both ways. A second promote opens the
+  existing trip instead of duplicating it. Promotion implies no booking,
+  and the traveller-facing copy says so.
+- A hard-filter failure is never promotable by a tap or a sentence:
+  promoting a rejected candidate first asks which constraint may relax.
+- The draft checkpoint is offered as tappable options (accept, change
+  dates, change budget or pace, drop), with open questions as bounded
+  choices, at most three high-impact questions in a turn.
+- Proactive help stays opt-in: price and availability watches, travel-day
+  check-ins, and trip-tied reminders (ticket releases, reservation
+  windows, check-in, the train to catch) only when the traveller asked,
+  each one substantive message with a clear next choice. Browse, never
+  buy, on every surface.
+
+## 10. Space UX requirements (v0.3.0)
+
+Any space built on this skill must satisfy `references/space-ux.md`. In
+short: inline editing at the item (scroll-to and focus, item identified,
+save and cancel restore scroll position, never an edit form detached at
+the page top); a "Make this a trip" promote action on every Discover
+candidate; plain-language explainers for every section, status, and field,
+with verification states beside the claims they describe and numbers
+carrying their basis; cross-links candidate↔trip, trip↔profile,
+trip↔wishlist/journal, itinerary↔checklist/budget, dashboard next-actions
+deep-linking to exact items, breadcrumbs and back links preserving scroll
+position; and a mobile-friendly layout with thumb-reachable primary
+actions. When building or reviewing a space, walk the acceptance checks in
+`space-ux.md` §8 as the traveller would before calling it ready.
