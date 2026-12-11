@@ -1,0 +1,6 @@
+name: "travel_buddy_muse"
+title: "Travel Buddy for Muse"
+description: "Decide where to go before planning what to do: hard-filter destinations, draft, then build a sourced and independently checked day-by-day trip in the Travel Agent space. Browse, never buy."
+category: "Travel"
+include_in_prompt: false
+version: "0.2.0"

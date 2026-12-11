@@ -1,0 +1,23 @@
+# Example traveller profile. Save a real one only with explicit consent.
+# Never add passport or document numbers, payment details, passwords,
+# exact home address, or account context.
+base_city: ""
+base_country: ""
+departure_airports_or_stations: []
+currency: "EUR"
+residence_status_category: "other_or_unspecified"
+pace: ""
+lodging_style: ""
+dietary_needs: []
+mobility_notes: []
+allergy_severity: "none"
+max_continuous_walking_minutes: null
+ranked_must_haves: []
+avoid_list: []
+never_recommend_places: []
+visited_places: []
+wishlist_places: []
+service_access:
+  map_provider_preference: ""
+  booking_services_to_avoid: []
+  google_services_access: "unknown"

@@ -1,0 +1,27 @@
+# Example per-trip brief. Current-trip answers override saved defaults.
+origin: ""
+destination_scope: "undecided"
+named_places: []
+start_date: null
+end_date: null
+date_flexibility: ""
+party_size: 1
+budget_per_person:
+  currency: "EUR"
+  target: null
+  cap: null
+  includes: []
+entry:
+  visa_already_held: null
+  held_entry_documents: ""
+  passport_validity_status: "not_sure"
+existing_bookings:
+  state: "none"
+  details: ""
+max_one_way_journey_minutes: null
+transport_modes: []
+trip_purpose: ""
+experience_direction: "balance"
+ranked_must_haves: []
+avoid_list: []
+assumptions: []

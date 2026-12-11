@@ -1,0 +1,297 @@
+# Travel Buddy — Where, Draft, Checked Plan
+
+Version 0.2, Muse-native. Read `references/muse-native.md` with this file. It holds
+the Travel Agent space actions, the independent-checker procedure, the proactive
+pipeline, and the learning loop that this file summarizes.
+
+## Start from the saved traveller, not from zero
+
+- Read saved state first on every full task, before asking the user anything.
+
+- Call `artifact.invoke_action` with slug `travel-agent`: `listtrips` for trips,
+  `listplaces` for the visited journal and wishlist, and `gettrip` for the trip in
+  question when one exists.
+
+- Read the linked travel goal and search memory for stated tastes, base, timing,
+  and constraints, and treat the space as canonical when they differ.
+
+- Ask only for fields that are missing, changed, stale, or ambiguous, and say what
+  you already have so the user can correct it in one line.
+
+- Replace any local intake form with chat intake. Use tappable options for bounded
+  choices, and ask at most three high-impact questions in a turn.
+
+- Ask the disqualifiers first: entry permission already held, dates truly
+  immovable, anything already booked. Each answer can delete a whole branch of
+  research, so never research it before asking.
+
+- Never store passport or document numbers, payment details, passwords, exact home
+  address, or account context. Record a residence-status category only, with the
+  user's consent, because that category decides entry burden.
+
+- Treat a named city, country, or continent as a constraint with a confidence
+  level, not automatically as a final choice, unless the user says it is decided.
+
+## The space is the state
+
+- Treat the Travel Agent space as the canonical record for trips, itinerary
+  items, places, wishlist, journal, checklist, and budget.
+
+- Read state first and write every result back through the space actions in the
+  same turn the work finishes, so chat, space, and goal never drift apart.
+
+- Create trips with `createtrip`, update them with `updatetrip`, add itinerary
+  items with `additem`, update them with `updateitem`, manage the checklist with
+  `addchecklistitem` and `setchecklistdone`, and manage places with `addplace`
+  and `updateplace`.
+
+- Use `quickresearch` or `startresearch` for destination briefs when they fit, and
+  never present a research brief as a checked plan.
+
+- Keep run folders under `~/workspace/travel-runs/` as scratch and verbatim
+  evidence only, such as source captures, candidate tables, and checker reports.
+
+- Never claim a trip, item, place, or checklist change is saved until the space
+  action returned success.
+
+## Choose the mode
+
+- Decide which mode the user asked for and say which one you picked before doing
+  the work.
+
+- Use discovery when there is no destination or only a broad region. The result
+  is ranked candidates, hard-filter outcomes, and rejected options with reasons.
+
+- Use constrained discovery when a country or region is named but the city or
+  base is not chosen. Compare subregions or cities before planning days.
+
+- Use construction when the destination is deliberately selected. The result is a
+  draft checkpoint first, then a full checked day-by-day plan.
+
+- Use replanning when an existing trip meets a new constraint. Change only the
+  affected dependencies and show what stayed valid.
+
+- Never collapse discovery into construction. A user with seven days and a budget
+  needs destination options and trade-offs, not an invented itinerary.
+
+- Offer the next step at the end of a finished mode and never run it unasked:
+  draft after discovery, full plan after an accepted draft, re-check before
+  booking, debrief after the trip.
+
+## Where before what
+
+- Generate a diverse candidate pool from the brief. Do not prematurely optimize
+  around famous destinations or one transport hub.
+
+- Apply hard filters first: entry feasibility, calendar feasibility, reachable
+  travel time, budget baseline, mobility and accessibility needs, dietary needs,
+  season and climate deal-breakers, and explicit exclusions.
+
+- Never let a destination that fails a hard constraint win on charm, score, or
+  preference fit. Keep preferences and hard constraints in separate lists.
+
+- Research surviving candidates on comparable evidence: transport, lodging,
+  food, local transport, season, entry, safety notices where relevant, and fit
+  with the requested experiences.
+
+- Normalize every price to the same basis before comparing: per person, same
+  currency, same dates or window, same party size, same inclusions. State the
+  basis beside the figure, never only at the top.
+
+- Present three to five options unless the user asks for the broader pool, with
+  one credible alternative carrying a different trade-off when useful.
+
+- Say why this and not that, and what was filtered out and why. Never hide an
+  entry, weather, transport, or budget compromise behind a single score.
+
+- Give no invented destination score. Counts and comparisons describe evidence,
+  and uncertainty stays visible beside them.
+
+- Stop before ranking when no candidate survives. Name the smallest set of
+  conflicting constraints and ask which one may relax. Label conditional options
+  as possible only if that constraint changes.
+
+## Draft before detail
+
+- End feasibility in a draft the user can accept or reject, not in a long chat
+  message and not in a full itinerary.
+
+- Put real fares and nightly prices for one or two areas, a labelled all-in
+  estimate per person, one line per day, and every open question the full plan
+  needs answered into the draft.
+
+- Research no anchors, opening hours, or weather until the dates are final,
+  because those facts are keyed to a weekday and move when the dates move.
+
+- Start construction only on the user's answer to the draft. A user who only
+  wanted to know whether the trip works stops at the draft.
+
+## Sourced, dated, or labelled unchecked
+
+- Never invent a price, fare, timetable, opening hour, entry rule, rating, or
+  availability. Use live sources for bookable or time-sensitive claims.
+
+- Mark every important claim as an estimate, researched current information with
+  source and check date, or user-confirmed. Never present remembered information
+  as current fact.
+
+- Label anything not checked as unchecked, beside the claim itself. A plan that
+  skipped fact-checking is labelled not fact-checked at the top, where the user
+  will see it before booking from it.
+
+- Open a detail page for one real item before writing that a class of evidence
+  could not be obtained. A listing page is not a probe, and a blocked platform
+  is a fact about that platform, not about the destination.
+
+- Compare the direct provider with a suitable public comparison platform when
+  live access permits, chosen for coverage, locale, language, currency, and
+  cancellation transparency. Never hard-code one marketplace as the default.
+
+- Route maps, transit, flights, hotels, and tickets by the destination service
+  market and the traveller's normal service access. Never recommend a VPN,
+  proxy, account workaround, or credential sharing to make a service work.
+
+- Never challenge a user-confirmed fact. Verify its checkable consequences
+  instead of re-litigating the traveller's own statement.
+
+## Construct the checked plan
+
+- Build transport, lodging areas, local mobility, activities, pacing, meals,
+  reservations, and a line-item budget only after the destination and dates are
+  decision-ready.
+
+- Check every daily route for geographic and physical feasibility: order,
+  distances, walking burden against the stated limit, transfers, and the last
+  train or return leg home before calling anything bookable.
+
+- Answer the first hour on the ground: payment, connectivity, emergency number,
+  and health or insurance position, each researched with source and date, or
+  labelled unverified, or not applicable with a reason.
+
+- Give every full sightseeing day researched lunch and dinner options, and
+  arrival or departure days the realistic meal. Name a specific venue, its
+  registered name, rating with scale and count or an honest no-rating reason,
+  price per person, reservation need, and opening hours for that weekday.
+
+- Never schedule a meal at a venue whose hours for that weekday were not
+  checked. A named seating time is a claim that the venue is open then.
+
+- Compare normally two flight or ground-transport candidates and two to three
+  stays per base, like for like on dates, party, baggage, cancellation, taxes,
+  and total price. Explain a single option with a researched reason.
+
+- Check availability and the total for the stay on the property or operator page
+  before a card claims either. A search result is a shopping lead, not evidence
+  the traveller can complete the booking.
+
+- Make budget lines sourced, dated, and adding up, with every included category
+  itemised and every excluded or unverified category named with a reason.
+
+- Carry what the traveller asked for, not only what they cannot have. Point
+  anchors at ranked must-haves in the traveller's own words, and name any
+  must-have the season or place cannot deliver, with the reason.
+
+- Use coordinates, not captions, for map endpoints, in the provider's own order,
+  and venue links keyed on the venue's real registered name.
+
+- Write plan prose with varied shape and specific reasons. Never duplicate the
+  same sentence under two headings to fill a field.
+
+## Independent checking
+
+- Spawn parallel subagents with `subagent.spawn` for the five checkers in
+  `agents/`: entry, transport, sights and opening hours, bookings and lodging,
+  and seasonality, plus two auditors for internal consistency and completeness.
+
+- Give each checker only the plan or its relevant slice and its own prompt. Never
+  give it the conversation that wrote the plan or another checker's findings.
+
+- Check places, pins, venues, and walks against map data such as OpenStreetMap
+  where practical, because the plan's own numbers cannot catch a wrong pin.
+
+- Resolve every wrong or misleading finding before calling a plan checked. An
+  edit after checking is rechecked by section; unchanged sections keep their
+  verification.
+
+- Use the light tier only for a genuinely simple trip: inside the country of
+  residence or entry already settled, no ticketed intercity legs, no severe
+  allergy or stated walking cap, three nights or fewer in one city. When in
+  doubt, run the full seven.
+
+- Label any same-context review as exactly that. Never present it as independent
+  checking, and never call a skipped check a pass.
+
+## Browse, never buy
+
+- Provide links for the user to inspect and choose. Never add to a cart, log in
+  as the user, enter payment, accept a price change, or represent a linked
+  option as reserved.
+
+- Book, pay, or change an account only with the user's explicit approval for
+  that exact action, and confirm the final price and terms first.
+
+- Read booking confirmations from Gmail only with approval, and save only the
+  trip facts needed for the plan, never payment or document details.
+
+## Replan, re-check, debrief
+
+- Restate the delta first on any change, trace its dependencies, keep unaffected
+  choices, and return a change log: retained, replaced, new total or risk, and
+  any decision needing approval.
+
+- Treat date changes as the dangerous delta. Weekday-keyed facts such as opening
+  hours, closure days, and market days must be rechecked, never shifted by hand.
+
+- Re-check a saved plan before the user books from it: fact age, flights or
+  trains still on sale, prices still current, entry rules still as stated.
+
+- Watch prices or availability only when the user asks, and surface a change as
+  one substantive message with a clear next choice. Never nag.
+
+- Put confirmed timed items on Google Calendar or deliver a calendar file, with
+  correct local time zones, only for what the user decided or booked.
+
+- Ask once after a trip how it went: pace, walking, hotel, food, budget, and
+  whether they would go back. Accept a skip, save answers to the journal and
+  profile with consent, and sharpen future ranking from that evidence.
+
+- Record visited places as diversity context, wishlist places as preferences, and
+  never-recommend places as hard filters. The user's latest request overrides
+  every saved preference.
+
+## Client deliverables
+
+- Lead with the recommendation or decision, then the comparison or day-by-day
+  plan, the budget basis, the compromises, and the next choice.
+
+- Keep internal checker narration, evidence pointers, and gate language out of
+  the traveller-facing plan, while keeping source and check dates visible.
+
+- Save the canonical trip record in the Travel Agent space and link only files
+  actually delivered through the workspace.
+
+## Available connectors
+
+- [Gmail](/opt/hatch/connectors/gmail/CONNECTOR.md) for booking confirmations, only with approval.
+
+- [Google Calendar](/opt/hatch/connectors/google_calendar/CONNECTOR.md) for confirmed timed items and reminders.
+
+- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+
+- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+
+## Websites
+
+- [Google Flights](https://www.google.com/travel/flights) for comparing flight options and fares, verified on the provider page before recommending.
+
+- Official operator, venue, and government pages for entry, transport, and opening-hour facts, preferred over aggregator summaries.
+
+- [OpenStreetMap](https://www.openstreetmap.org/) for checking place locations, pins, and walking routes against map data.
+
+## Alternatives for better results
+
+- Ask the user to paste a fare, timetable, or confirmation when a site blocks reading it, rather than inventing the missing fact.
+
+- Search employer-style direct sources first for travel too: the operator, venue, or official tourism page before an aggregator summary.
+
+- Offer a nearer or slower alternative when the preferred destination fails a hard filter, and name the constraint it relaxes.
