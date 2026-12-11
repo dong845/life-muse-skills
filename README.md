@@ -6,10 +6,12 @@ goals, and scheduled work.
 
 ## Skills
 
-- [job-hunt-muse](job-hunt-muse/) — v0.2, Muse-native. A job hunt agent skill, adapted from
+- [job-hunt-muse](job-hunt-muse/) — v0.3, Muse-native. A job hunt agent skill, adapted from
   [addsumtech/job-hunt](https://github.com/addsumtech/job-hunt) v1.6.3.
-  Five modes: discover, assess, apply, prepare, interview. Honest reframing
-  only, no fabricated experience, no invented match scores. Markdown-only:
+  Five modes: discover, assess, apply, prepare, interview, in a space with a
+  readiness checklist for a dormant start, inline editing, plain-language
+  verdicts and cross-linked sections. Honest reframing only, no fabricated
+  experience, no invented match scores. Markdown-only:
   no executable scripts are included.
 
 - [travel-buddy-muse](travel-buddy-muse/) — v0.3, Muse-native. A travel decision

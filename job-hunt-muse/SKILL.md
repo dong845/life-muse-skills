@@ -1,8 +1,9 @@
 # Job Hunt — Discover, Assess, Apply, Prepare, Interview
 
-Version 0.2, Muse-native. Read `references/muse-native.md` with this file. It holds
-the space actions, the parallel-judge procedure, the proactive pipeline, and the
-learning loop that this file summarizes.
+Version 0.3, Muse-native. Read `references/muse-native.md` and
+`references/space-ux.md` with this file. They hold the space actions, the
+parallel-judge procedure, the proactive pipeline, the learning loop, and how
+all of it must be presented to the candidate that this file summarizes.
 
 ## Start from the saved profile, not from zero
 
@@ -55,6 +56,29 @@ learning loop that this file summarizes.
 
 - Never claim a role, assessment, draft, or verdict is saved until the space action
   returned success.
+
+## Readiness and a dormant start
+
+- Treat a user-stated future start date as a hard boundary: before it, readiness
+  help only — profile, CV upload, targets — and no searching, assessing real
+  postings as a dry run, or employer contact, unless the user explicitly says
+  in that conversation to start earlier. A declined dry run stays declined; do
+  not re-offer it.
+- Keep scheduled discovery hard no-op before the start date and without a saved
+  profile, and say plainly when it will first run and what activation does and
+  does not do (finds land unverified; nothing applies or messages anyone).
+- Present readiness as an honest checklist — profile saved (pre-filled defaults
+  are not saved until the user saves), CV uploaded with extracted text checked,
+  targets and locations confirmed — with CV upload as the first step, since
+  every assessment traces to it. An untouched checklist is a valid state, not
+  a failure; never use pressure copy about starting early.
+- State CV privacy where the CV is handled: the file and extracted text stay in
+  the user's own space as the evidence bank, are never sent to employers or job
+  boards by Muse, and tailored drafts are handed back for the user to submit.
+- Follow `references/space-ux.md` for the space and for chat presentation:
+  inline editing at the item, one obvious next action, plain-language
+  explainers for every stage, verdict and field, deep links to exact items,
+  mobile-first, and no dead ends.
 
 ## Choose the mode
 
@@ -161,6 +185,11 @@ learning loop that this file summarizes.
 
 - Write the finished assessment back with `assessrole` or the matching space action, and
   move the role to the assessing stage.
+- Map skill verdicts to the space's plain verdicts exactly as in
+  `references/space-ux.md` §5 (`strong_apply`/`worth_applying` → apply now,
+  `stretch` → apply after addressing the gaps, `likely_screen_out`/`blocked` →
+  probably skip with any hard barrier still named, `insufficient_evidence` →
+  no verdict). Never show both vocabularies unexplained or let them disagree.
 
 ## Apply and the three independent judges
 
@@ -188,6 +217,8 @@ learning loop that this file summarizes.
   prompt, and never the conversation that wrote the draft or the other judges' verdicts.
 
 - Record each verdict with `setdraftreview` as it returns, with its round number.
+  Judge passes in the space are a record of those independent reviews, never
+  self-certification toggles; a new round starts with passes reset.
 
 - Pass the package only when all three judges pass, within three rounds at most, and
   revise between rounds only from traced evidence.
@@ -245,6 +276,9 @@ learning loop that this file summarizes.
   and surface a reply in chat with the role it belongs to.
 
 - Remind the user before application deadlines recorded in the space, early enough to act.
+  Show each deadline exactly as posted plus plain urgency when it parses (in N
+  days, tomorrow, passed); flag an unparseable deadline instead of silently
+  sorting it last, and link every reminder to the exact role.
 
 - Put confirmed interviews on Google Calendar and prepare a brief the day before, covering
   the company, the loop, the claims to defend, and the named gaps.

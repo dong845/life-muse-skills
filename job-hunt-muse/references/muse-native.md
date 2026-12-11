@@ -139,3 +139,36 @@ Between conversations, with the user's agreement on each piece:
 - Never convert outcomes into a match score, a percentage chance, or an interview
   probability. The loop sharpens judgement from evidence. It does not invent a number.
 - Propose profile or brief changes from a review and save them only after the user agrees.
+
+## 7. Readiness, dormant start, and presentation (v0.3)
+
+`references/space-ux.md` is normative for any Job Hunt space and for how Muse
+presents this skill in chat. The operational points:
+
+- **Dormant means dormant.** Before the user's stated start date, scheduled
+  discovery hard no-ops (also without a saved profile), manual search in the
+  space is demoted and confirmed ("earlier than planned — continue?"), and in
+  chat Muse offers readiness help only. Starting earlier requires the user to
+  say so explicitly in that conversation. A declined dry run is not re-offered.
+- **Readiness checklist** in the space, honest state in words: profile saved
+  (pre-filled defaults labelled not saved yet), CV uploaded and extracted text
+  checked, targets/locations/sectors confirmed, links added. CV upload is the
+  first step; each item deep-links to its field. No pressure copy.
+- **Activation explained before it happens:** weekly discovery day, unverified
+  deduplicated finds, agreed reply watching / deadline reminders / day-before
+  briefs, and what never happens automatically (applying, messaging, sending).
+- **CV privacy** stated at upload: file and extracted text stay in the user's
+  space, never sent to employers or boards by Muse; saving profile fields
+  never overwrites the CV; removal is one confirmed in-place action.
+- **Verdict mapping** (space-ux §5) is applied on every write-back, so chat,
+  assessment and space never show two vocabularies disagreeing. Discover
+  verdicts stay labelled provisional until full-posting assessment.
+- **Deadline urgency** beside the as-posted date when it parses; unparseable
+  deadlines flagged, not silently sorted last; reminders link to the role.
+- **Judge record integrity:** passes shown in the space record the independent
+  subagent verdicts; they are not candidate self-certification toggles, and a
+  new round resets them. If the surface allows manual correction, it is
+  labelled as a correction with the original verdict still visible.
+- **Outcome learning stays plain counts** with sample sizes, each count
+  openable to the roles behind it; small samples are labelled a record, not a
+  pattern.

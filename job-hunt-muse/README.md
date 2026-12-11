@@ -1,12 +1,41 @@
 # job-hunt-muse — the job-hunt skill, adapted for Muse
 
-Version 0.2, Muse-native. A Markdown-only adaptation of [addsumtech/job-hunt](https://github.com/addsumtech/job-hunt)
+Version 0.3, Muse-native. A Markdown-only adaptation of [addsumtech/job-hunt](https://github.com/addsumtech/job-hunt)
 (v1.6.3, commit `a76e65b`, MIT) for Muse. It helps a user find, judge, apply for, and
 prepare for jobs: five modes — discover roles worth a look, assess whether one posting
 is worth applying to, apply with a tailored CV and letter, prepare for interviews in
 a field and market, and rehearse the interview.
 
 ## Changelog
+
+### v0.3 — space UX, readiness, one verdict vocabulary
+
+- **Space UX reference** (`references/space-ux.md`), applying the travel-buddy-muse
+  v0.3.0 lessons to job hunting: the journey in the candidate's words with all
+  pipeline stages visible even when empty, inline editing at the item (never a
+  form detached at the top of the page), one obvious next action per screen and
+  role, plain-language explainers for every section, stage, verdict and field,
+  cross-links and dashboard next-actions deep-linking to exact items,
+  mobile-first, chat-vs-space explainer, and acceptance checks.
+- **Readiness and dormant start.** A user-stated future start date is a hard
+  boundary: readiness checklist with honest saved/not-saved state (pre-filled
+  defaults are not saved), CV upload as the first step, manual search demoted
+  and confirmed before the start date, scheduled discovery hard no-op before
+  the start and without a profile, activation explained in advance, no
+  pressure copy and no re-offering a declined dry run.
+- **CV privacy stated where the CV is handled:** file and extracted text stay
+  in the user's space as the evidence bank, never sent to employers or boards
+  by Muse; drafts are handed back for the user to submit.
+- **One verdict vocabulary, mapped:** skill verdicts
+  (`strong_apply`/`worth_applying`/`stretch`/`likely_screen_out`/`blocked`/
+  `insufficient_evidence`) map explicitly to the space's plain verdicts
+  (apply now / apply after addressing the gaps / probably skip / no verdict),
+  with hard barriers still named and discover verdicts labelled provisional.
+- **Deadline urgency** in plain words beside the as-posted date, unparseable
+  deadlines flagged, reminders deep-linking to the exact role; judge passes
+  are a record of independent reviews, not self-certification, and reset each
+  round.
+
 
 ### v0.2 — Muse-native optimization
 
@@ -33,7 +62,7 @@ a field and market, and rehearse the interview.
   plain counts with sample sizes, sharpening discover ranking from the user's own
   evidence. Still no match score or interview probability.
 
-See `references/muse-native.md` for the full v0.2 procedure.
+See `references/muse-native.md` for the full procedure and `references/space-ux.md` for presentation.
 
 ### v0.1 — initial Muse adaptation
 
@@ -86,7 +115,7 @@ connector flow.
 
 ## What is still untested
 
-- Neither v0.1 nor v0.2 has yet been run end to end on a live job search in Muse. The
+- Neither v0.1, v0.2 nor v0.3 has yet been run end to end on a live job search in Muse. The
   method is upstream's, but the Muse replacements (browser reading instead of OpenCLI
   adapters, manual checks instead of script gates, document tools instead of
   `render_cv.py`, space-as-state writes, and parallel subagent judges) have not been
