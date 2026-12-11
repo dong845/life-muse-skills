@@ -6,7 +6,7 @@ goals, and scheduled work.
 
 ## Skills
 
-- [job-hunt-muse](job-hunt-muse/) — a job hunt agent skill, adapted from
+- [job-hunt-muse](job-hunt-muse/) — v0.2, Muse-native. A job hunt agent skill, adapted from
   [addsumtech/job-hunt](https://github.com/addsumtech/job-hunt) v1.6.3.
   Five modes: discover, assess, apply, prepare, interview. Honest reframing
   only, no fabricated experience, no invented match scores. Markdown-only:

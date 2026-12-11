@@ -1,4 +1,4 @@
-# Weekly digest — new roles once a week
+# Weekly digest and proactive pipeline — new roles once a week, replies as they land
 
 > Muse adaptation note: this file replaces the upstream `weekly-digest.md`. There is no
 > `digest.py` or email script in Muse. The digest runs as a Muse scheduled job and is
@@ -27,3 +27,17 @@
 
 - Change the brief, the day, or stop the digest whenever the user asks, by updating or
   removing the scheduled job. Say which job changed so the user can see it.
+
+## Proactive pipeline (v0.2)
+
+- Weekly discovery stays dormant until the user's stated search start. State the first
+  run date plainly when setting it up, and never start early because a profile exists.
+- Each run reads the saved profile and pipeline with `getstate` first, deduplicates
+  against roles already in the space, and writes new finds back as unverified.
+- With the user's agreement, watch Gmail for employer replies about tracked roles,
+  remind before recorded deadlines, and put confirmed interviews on Google Calendar
+  with a prep brief prepared the day before. See `references/muse-native.md`.
+- Surface each finding once, as one substantive message with a clear next choice.
+  Draft follow-ups only. Never submit, send, or message an employer unapproved.
+- Record outcomes from replies and interviews with `updaterole` so the learning loop
+  in `references/muse-native.md` has evidence to work from.

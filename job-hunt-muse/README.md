@@ -1,10 +1,43 @@
 # job-hunt-muse — the job-hunt skill, adapted for Muse
 
-A Markdown-only adaptation of [addsumtech/job-hunt](https://github.com/addsumtech/job-hunt)
+Version 0.2, Muse-native. A Markdown-only adaptation of [addsumtech/job-hunt](https://github.com/addsumtech/job-hunt)
 (v1.6.3, commit `a76e65b`, MIT) for Muse. It helps a user find, judge, apply for, and
 prepare for jobs: five modes — discover roles worth a look, assess whether one posting
 is worth applying to, apply with a tailored CV and letter, prepare for interviews in
 a field and market, and rehearse the interview.
+
+## Changelog
+
+### v0.2 — Muse-native optimization
+
+- **Profile-first intake.** Every mode reads the saved profile, CV evidence bank, and
+  pipeline from the Job Hunt space (`getstate`), plus the linked goal and memory, before
+  asking anything. Region, market, and CV language are confirmed only when missing,
+  changed, or ambiguous. Work authorization is still never inferred.
+- **Space-as-state.** The Job Hunt space is the canonical pipeline. Modes write results
+  back through its actions (`addrole`, `discoverroles`, `assessrole`, `savecvdraft`,
+  `setdraftreview`, `addprepnote`, `updaterole`, `saveprofile`) in the same turn.
+  Run folders are scratch and verbatim evidence only.
+- **Truly independent judges.** The ATS, recruiter, and hiring-manager reviews run as
+  three parallel subagents, each given only the draft and its own prompt, never the
+  conversation that wrote it. Verdicts are recorded per round; all three must pass.
+  The two mock assessors follow the same pattern where practical.
+- **Proactive pipeline.** Weekly discovery dormant until the stated search start,
+  Gmail employer-reply watching, deadline reminders, calendar interviews with a prep
+  brief the day before, and one substantive proactive message per finding. Drafts only;
+  nothing is submitted or sent without explicit approval.
+- **Richer research and presentation.** Parallel searches across boards and employer
+  career pages, company research before interviews, shortlists as tappable cards or
+  options in chat, and a voice mock-interview option.
+- **Learning loop.** Outcomes are recorded per role and reviewed against verdicts in
+  plain counts with sample sizes, sharpening discover ranking from the user's own
+  evidence. Still no match score or interview probability.
+
+See `references/muse-native.md` for the full v0.2 procedure.
+
+### v0.1 — initial Muse adaptation
+
+The faithful Markdown-only port described below.
 
 ## What changed for Muse
 
@@ -53,11 +86,14 @@ connector flow.
 
 ## What is still untested
 
-- This adaptation has not yet been run end to end on a live job search in Muse. The
+- Neither v0.1 nor v0.2 has yet been run end to end on a live job search in Muse. The
   method is upstream's, but the Muse replacements (browser reading instead of OpenCLI
   adapters, manual checks instead of script gates, document tools instead of
-  `render_cv.py`) have not been exercised against a real posting, CV, and three-judge
-  review.
+  `render_cv.py`, space-as-state writes, and parallel subagent judges) have not been
+  exercised against a real posting, CV, and three-judge review.
+- The proactive pieces (Gmail reply watching, deadline reminders, day-before prep
+  briefs) and the learning loop need a live search with real outcomes before their
+  value, or their noise level, can be judged.
 - The Netherlands convention entries are carried over verbatim from upstream; their
   `review_by` dates should be checked before relying on them for a real application.
 - Job boards change their pages and bot checks often. A source that reads today may
@@ -70,7 +106,7 @@ connector flow.
 SKILL.md                  Muse-format skill instructions
 skill.yaml                skill metadata
 modes/                    discover, assess, apply, prepare, interview
-references/               method detail, market conventions, checklists
+references/               method detail, market conventions, checklists, muse-native.md
 agents/                   ATS, recruiter, hiring-manager, and mock assessors
 assets/                   example profile and claims ledger schemas
 ```

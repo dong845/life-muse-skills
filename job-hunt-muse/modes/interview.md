@@ -1,5 +1,7 @@
 # Mode: interview
 
+> v0.2 Muse-native: Profile-first, space-as-state, company research, and voice option apply (v0.2, `references/muse-native.md`): read the role, assessment, draft, and prep notes with `getstate` first, research the company from public sources, offer voice or text mock, assess with independent subagents where practical, and save notes with `addprepnote`.
+
 > Muse adaptation note: this file replaces the upstream interview mode. `scripts/enter_mode.py`,
 > `check_mock.py`, `run_mock_tests.py`, `paths.py`, and `journal.jsonl` do not exist in Muse.
 > Checks are manual, against the self-check list at the end. The loop shapes, question-log
@@ -35,7 +37,7 @@ without the shapes.
 
 Then confirm three things with the user, in one message:
 
-1. **Market** — ask; never infer it from a place name. `cn | nl | de | uk | us | other`.
+1. **Market** — from the saved profile when it applies; confirm only when missing or ambiguous, never from a place name alone. `cn | nl | de | uk | us | other`.
 2. **Role family** — from `references/role-families.md`. If it is not one of the nine,
    ask the one question that resolves the shape: *"In your field, what does the
    employer make you do live — talk, demonstrate, be scored against written criteria,

@@ -1,5 +1,7 @@
 # Mode: prepare
 
+> v0.2 Muse-native: Profile-first and space-as-state apply (v0.2, `references/muse-native.md`): read the saved profile, target roles, and any prior prep notes with `getstate` first, ask only what is missing, and save the plan and drill notes with `addprepnote` where a role exists.
+
 > Muse adaptation note: this file replaces the upstream prepare mode. `scripts/enter_mode.py`,
 > `check_prep_plan.py`, `check_drill.py`, `run_mock_tests.py`, and `journal.jsonl` do not
 > exist in Muse. Checks are manual, against the self-check list at the end. The plan format,
@@ -38,7 +40,7 @@ Confirm, in one message:
 
 1. **Target roles**: the titles, and the family from `references/preparation.md`. Ask.
    Never infer the target from the CV's latest job, which is the job they may be leaving.
-2. **Market**: `cn | nl | de | uk | us | other`. Ask; never infer it from a place name.
+2. **Market**: `cn | nl | de | uk | us | other`. Use the saved profile market when it applies; confirm only when missing or ambiguous, never from a place name alone.
    Note that `other` means the shapes file has no rows for that market, and the plan
    will say so.
 3. **Level**: campus or new graduate, early career, experienced, senior or lead. For the

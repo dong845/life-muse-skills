@@ -1,5 +1,7 @@
 # Mode: apply
 
+> v0.2 Muse-native: Profile-first, space-as-state, and parallel judges apply (v0.2, `references/muse-native.md`): start from the saved profile/CV, save the draft with `savecvdraft`, spawn the three judges as parallel independent subagents, and record verdicts with `setdraftreview`.
+
 > Muse adaptation note: this file replaces the upstream apply mode. `scripts/enter_mode.py`,
 > `check_claims.py`, `check_apply.py`, `render_cv.py`, `save_profile.py`, and
 > `~/.claude/job-profiles` do not exist in Muse. Profiles live under
@@ -65,7 +67,7 @@ user already answered in their opening request.
 **A saved profile is never an answer to question 2.** `meta.target_market` records a
 previous application, and this field arms the personal-data interlock: a wrong market
 can put a photo or date of birth on a US CV, or strip the photo a German employer
-expects. Ask it every run, unless the market was explicitly confirmed for this target
+expects. Confirm it only when missing, changed, or ambiguous for this target, using the saved profile first
 earlier in the current conversation. "Already answered" means answered *by the user, in
 this request*, never found in a file.
 
@@ -82,7 +84,7 @@ from where it stopped** rather than rebuilding from Step 0.
 to reuse one instead of rebuilding from scratch. **Reusing a master carries their
 experience forward, never their target.** `meta.target_market`, `meta.language`, and
 any `contact.personal` in that file describe the application it was last built for.
-Re-ask the region and language (Step 0, question 2) before tailoring, and re-confirm
+Re-confirm region and language (Step 0, question 2) before tailoring only when they differ from the saved profile or are ambiguous, and re-confirm
 any personal field the new market's cluster would treat differently.
 
 The canonical profile schema is `assets/profile.example.yaml`. Everything downstream

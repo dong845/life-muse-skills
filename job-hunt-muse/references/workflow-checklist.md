@@ -7,6 +7,12 @@
 
 ## Every mode
 
+- [ ] Saved state was read first with `getstate` (or its absence was stated), and only
+      missing, changed, or ambiguous fields were asked about.
+- [ ] Work authorization was asked for this role, never inferred.
+- [ ] Results were written back to the Job Hunt space in the same turn, or the failure
+      to save was stated plainly. Run folders hold evidence only.
+
 - [ ] The mode file was read in full before the work started.
 - [ ] The scope stayed within what the user asked for.
 - [ ] Every new claim traces to the CV, a recorded user answer, or a fetched artifact.
@@ -44,7 +50,9 @@
 - [ ] The parsed profile was shown back and confirmed before tailoring.
 - [ ] Every reframed or keyword-inserted claim has a `claims.yaml` row with a resolving
       source ref.
-- [ ] All three judges ran in fresh contexts and all three passed, or the rejected
+- [ ] All three judges ran as parallel independent subagents, each given only the
+      draft and its own prompt, verdicts recorded with `setdraftreview`, and all
+      three passed, or the rejected
       verdicts and real gaps are stated in the handover.
 - [ ] Every page of the final CV and letter was inspected.
 
@@ -55,3 +63,14 @@
 - [ ] Transcripts were flushed after every answer and hints were logged.
 - [ ] Assessor blocks were copied verbatim; none was written by hand.
 - [ ] No drill material became a CV line, a claim, or a story.
+
+## Proactive and learning loop (v0.2)
+
+- [ ] Weekly discovery is dormant until the stated search start, with the first run
+      date stated to the user.
+- [ ] Employer replies, deadlines, and interviews were surfaced once, with a next
+      choice, and nothing was sent or submitted without explicit approval.
+- [ ] Outcomes (interview, rejection, offer, withdrawal, no reply) were recorded with
+      `updaterole`, with dates and any employer-given reason.
+- [ ] Any verdict-versus-outcome review states its sample size and invents no score,
+      percentage, or probability.

@@ -1,5 +1,7 @@
 # Mode: discover — find roles worth considering
 
+> v0.2 Muse-native: Profile-first and space-as-state apply (v0.2, `references/muse-native.md`): read the saved profile and pipeline with `getstate` before asking anything, build the brief from it, search sources in parallel, and write finds back with `discoverroles` as unverified. Run folders are evidence only.
+
 > Muse adaptation note: this file replaces the upstream discover mode. The OpenCLI adapters,
 > `scripts/run_tool.py`, `check_shortlist.py`, `journal.jsonl`, and `~/.claude/job-profiles`
 > do not exist in Muse. Searches run through Muse's browser and web search; evidence is saved
@@ -18,7 +20,9 @@ templates. Fill them with real answers; never an invented retrieval or login sta
 
 ## Run workspace
 
-All files for one round live under `~/workspace/job-hunt-runs/<YYYY-MM-DD>-<slug>/`:
+Evidence files for one round live under `~/workspace/job-hunt-runs/<YYYY-MM-DD>-<slug>/`
+as scratch only. The canonical shortlist state is written to the Job Hunt space with
+`discoverroles` (unverified) and read back with `getstate`:
 
 ```text
 brief.yaml               this round's reproducible search basis
@@ -33,10 +37,12 @@ Never edit `raw/*`: every downstream claim's provenance chain terminates there.
 
 ## Before searching — region, then platforms, then login
 
-Ask the region first, as options, and never infer it. Offer concrete regions rather
-than a blank question: United States, United Kingdom, Netherlands / Europe, China,
-Middle East, and whatever else fits what you know about the user. Then ask cities
-inside it.
+Read the saved profile first (`getstate`). Use its region, locations, and brief fields
+as the round basis and ask only about fields that are missing or that the user wants to
+change this round. When no saved region exists, ask the region first, as options, and
+offer concrete regions rather than a blank question: United States, United Kingdom,
+Netherlands / Europe, China, Middle East, and whatever else fits. Then ask cities
+inside it. Never infer a region from the language the user types in.
 
 Before any search, tell the user which sources serve their region and which need a
 login, so they can fix a missing session before the round runs.

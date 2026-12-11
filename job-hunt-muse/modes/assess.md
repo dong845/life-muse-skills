@@ -1,5 +1,7 @@
 # Mode: assess — decide whether to apply
 
+> v0.2 Muse-native: Profile-first and space-as-state apply (v0.2, `references/muse-native.md`): read the saved profile and CV with `getstate` first, confirm market only when missing or ambiguous, and write the finished assessment back with `assessrole`. Run folders are evidence only.
+
 > Muse adaptation note: this file replaces the upstream assess mode. `scripts/enter_mode.py`,
 > `check_assessment.py`, `count_coverage.py`, `consistency.py`, and `journal.jsonl` do not
 > exist in Muse. Counts are computed by hand from the requirement rows and checked against
@@ -39,10 +41,10 @@ before stopping. Never proceed on guessed requirements.
 
 ## 2. Market — ask, do not infer
 
-Ask the user which market this role is in. Do not match place names: a wrong market card
-reads exactly like a right one and the reader has no source text to check it against.
-If a search-preferences file already holds a target market, confirm it **once per
-session** rather than once per posting, but re-ask whenever the posting's location does
+Use the saved profile market when it clearly applies to this role. Confirm the market
+only when it is missing, changed, or ambiguous for this posting. Do not match place
+names alone: a wrong market card reads exactly like a right one and the reader has no
+source text to check it against. Re-ask whenever the posting's location does
 not match the stored market.
 
 Markets with tables: `cn`, `nl`, `de`, `uk`, `us`. Anything else means `market: other`
