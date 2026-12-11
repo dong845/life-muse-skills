@@ -1,0 +1,5 @@
+name: "job_hunt_muse"
+title: "Job Hunt for Muse"
+description: "Help a user find, judge, apply for and prepare for jobs, using Muse tools: discover roles, assess a posting, tailor a CV with three independent reviewers, prepare for interviews, and rehearse them."
+category: "Work and knowledge"
+include_in_prompt: false

@@ -1,0 +1,19 @@
+# life-muse-skills
+
+Muse-adapted versions of Leo's personal AI skills. Each skill lives in its own
+folder, adapted to work well with Muse: its browser, connectors, spaces,
+goals, and scheduled work.
+
+## Skills
+
+- [job-hunt-muse](job-hunt-muse/) — a job hunt agent skill, adapted from
+  [addsumtech/job-hunt](https://github.com/addsumtech/job-hunt) v1.6.3.
+  Five modes: discover, assess, apply, prepare, interview. Honest reframing
+  only, no fabricated experience, no invented match scores. Markdown-only:
+  no executable scripts are included.
+
+More Muse-adapted skills will be added here over time.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
