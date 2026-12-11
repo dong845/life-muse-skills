@@ -29,6 +29,24 @@ calling work done.
 - [ ] Playback verified in the real surface; failures visible, not silent.
 - [ ] Learner asked to retest named words after any fix; their ear closes it.
 
+## Every space / surface change (see `space-ux.md`)
+
+- [ ] One obvious next action per screen; today's flow is due-review-first
+      within the agreed minutes, bonus work labelled bonus.
+- [ ] Capture lands on the word card with Produce next; review grading is
+      locked until a production attempt (or honest "can't produce yet").
+- [ ] Dashboard counts/chips/links deep-link to exact items, highlighted,
+      with a way back; manifest link lands on the manifest.
+- [ ] Edits open inline at the item, focused and identified; save/cancel
+      preserve position; deletes confirm in place naming the item.
+- [ ] Explainers present for passive/learning/active, due, vanishing risk,
+      diagnostic, milestone, error patterns, pronunciation manifest;
+      no colour-only status; numbers carry their basis.
+- [ ] Honest logging: no log before practice, minutes match the activity.
+- [ ] Data preserved: lessons/vocabulary/progress/native recordings counts
+      identical before/after a UX-only change; schedule timing untouched;
+      sandbox tests do not pollute production records.
+
 ## Every correction
 
 - [ ] Learner version, natural version, pattern explanation, L1 trap if any.

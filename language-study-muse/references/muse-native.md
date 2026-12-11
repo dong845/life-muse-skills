@@ -52,6 +52,10 @@ Rules:
   learning → active. Never set active manually to encourage.
 - The pronunciation manifest lives with the space; every Listen item in it
   follows `references/pronunciation-protocol.md`.
+- How the space presents all of this — journey stages, inline editing,
+  production-gated review, explainers, deep links, honest logging,
+  mobile rules, acceptance checks — is specified in
+  `references/space-ux.md` and binds any space built on this skill.
 
 ## 3. Scheduled lessons and reminders — only as agreed
 

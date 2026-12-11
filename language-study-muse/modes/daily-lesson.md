@@ -36,6 +36,10 @@ Design for completion: a finished 20 minutes teaches more than an abandoned
   device voice, manifest entry, honest labels.
 - Save the lesson and new vocabulary to the space in the same turn; report
   in chat at the agreed length, with estimated minutes shown.
+- Present the day as one clear flow within the agreed minutes (due review
+  first, then tracks, then "use it today"); speaking/listening extras are
+  labelled bonus outside the budget, never silently expanding it. Log
+  minutes actually done, only after the work (`references/space-ux.md`).
 - Missed days resume cleanly: due reviews first, no double lesson, no guilt.
 - If the learner replies with production, correct it (`correctsentence`,
   `producevocab`) and let the evidence move vocabulary status and error

@@ -1,6 +1,6 @@
 # language-study-muse — an expert language tutor skill for Muse
 
-Version 0.1.0, Muse-native, Markdown/YAML only (no executable scripts).
+Version 0.2.0, Muse-native, Markdown/YAML only (no executable scripts).
 A general language-study skill for any learner and any target language,
 built from a language-teaching expert's perspective and designed around the
 learner's basic info: mother tongue, target language and variety, level per
@@ -25,6 +25,14 @@ voices.
   fresh production chance, pattern tracking that feeds future lessons.
 - **Assessment with evidence** — milestones as concrete abilities, plain
   counts with sample sizes, periodic re-diagnosis.
+- **Space UX requirements** (`references/space-ux.md`, new in v0.2.0,
+  applying the Travel Agent v0.3.0 lessons) — today's agreed minutes as one
+  clear flow (due review first, bonus labelled bonus), capture → produce →
+  active without dead ends, review grading gated on a production attempt,
+  inline editing at the item, confirm-in-place deletes, dashboard
+  next-actions deep-linking to exact items, plain-language explainers for
+  every status, honest logging (minutes actually spent, log only after
+  practice), mobile-first, pronunciation credits one tap from Listen.
 
 ## The key point: correct pronunciation, for any language
 
@@ -62,6 +70,7 @@ instead of inventing space state.
 - Diagnosis from chat is an estimate, labelled with evidence and revisited.
 - Markdown gates are checklists and independent review, not mechanical
   enforcement: a defect should be caught, it is not mechanically blocked.
-- v0.1.0 is new: it generalises a system proven with one learner (Mandarin
-  L1, English C1–C2, Dutch A2) and has not yet run end-to-end for other
-  language pairs.
+- v0.2.0 generalises a system proven with one learner (Mandarin L1,
+  English C1–C2, Dutch A2) and has not yet run end-to-end for other
+  language pairs; the space-UX requirements are written from that learner's
+  space audit and should be re-checked against the next learner's surface.

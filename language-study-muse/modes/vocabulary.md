@@ -18,7 +18,9 @@ that cycle. Full system in `references/vocabulary-system.md`.
 
 - Spaced review that requires production: recall → complete → produce your
   own sentence → use in speech/writing. Recognition-only review is a warm-up,
-  never the test.
+  never the test. On any surface, grading (again/good/easy) unlocks only
+  after a production attempt, or an explicit "can't produce it yet" graded
+  again — revealing the meaning is not production (`references/space-ux.md` §3).
 - Status: passive → learning (first correct production) → active (correct
   production again, in a fresh context). Evidence moves status; taps don't.
 - Daily lessons recycle due and vanishing-risk items into new material, so
