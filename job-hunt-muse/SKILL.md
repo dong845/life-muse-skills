@@ -1,6 +1,6 @@
 # Job Hunt — Discover, Assess, Apply, Prepare, Interview
 
-Version 0.3, Muse-native. Read `references/muse-native.md` and
+Version 0.4, Muse-native. Read `references/muse-native.md` and
 `references/space-ux.md` with this file. They hold the space actions, the
 parallel-judge procedure, the proactive pipeline, the learning loop, and how
 all of it must be presented to the candidate that this file summarizes.
@@ -79,6 +79,12 @@ all of it must be presented to the candidate that this file summarizes.
   inline editing at the item, one obvious next action, plain-language
   explainers for every stage, verdict and field, deep links to exact items,
   mobile-first, and no dead ends.
+- Keep every view bounded as the pipeline grows (space-ux §10): dashboard
+  shows current work first with "showing X of Y" counts, each stage and the
+  archive paginate or show-more, closed roles move to a grouped, searchable
+  archive, and assessments, draft rounds, prep notes and deadlines never
+  render as one endless list. An interview outcome is progress, not a final
+  outcome; only rejection, offer, withdrawal or no-reply close a role.
 
 ## Choose the mode
 

@@ -1,12 +1,33 @@
 # job-hunt-muse — the job-hunt skill, adapted for Muse
 
-Version 0.3, Muse-native. A Markdown-only adaptation of [addsumtech/job-hunt](https://github.com/addsumtech/job-hunt)
+Version 0.4, Muse-native. A Markdown-only adaptation of [addsumtech/job-hunt](https://github.com/addsumtech/job-hunt)
 (v1.6.3, commit `a76e65b`, MIT) for Muse. It helps a user find, judge, apply for, and
 prepare for jobs: five modes — discover roles worth a look, assess whether one posting
 is worth applying to, apply with a tailored CV and letter, prepare for interviews in
 a field and market, and rehearse the interview.
 
 ## Changelog
+
+### v0.4 — bounded views, archive, detail checklist
+
+- **Bounded/archive design** (`references/space-ux.md` §10): dashboard current
+  first with "showing X of Y", each pipeline stage bounded with show-more and
+  search, stated sorting, final outcomes (rejection/offer/withdrawal/no-reply)
+  offered archive in the same step while an interview stays progress, archive
+  grouped by outcome/month, collapsed, counted, searchable and deep-linkable,
+  and assessments/draft rounds/prep notes/deadlines/verdict-review role lists
+  all bounded so the file cannot become one endless list as the pipeline grows.
+- **Detail acceptance checklist** (§11): primary action and dormant-search
+  guard, honest readiness sub-states, every field editable or explained,
+  deletes naming their target, errors never swallowed, no stale on-screen
+  state or stolen focus, one verdict vocabulary including no-verdict, distinct
+  calm empty states, reconciling counts in nav, phone-width/accessibility
+  checks, and no stale copy or facts. Verified with sandbox data that is
+  deleted afterwards; counts before/after must match.
+- Discovery bounds stated: a capped number of new roles per run, deduplication
+  by normalised URL and title+company (manual adds too), and a discovered
+  role's company/location only as the source stated them.
+
 
 ### v0.3 — space UX, readiness, one verdict vocabulary
 
@@ -115,7 +136,7 @@ connector flow.
 
 ## What is still untested
 
-- Neither v0.1, v0.2 nor v0.3 has yet been run end to end on a live job search in Muse. The
+- No version through v0.4 has yet been run end to end on a live job search in Muse. The
   method is upstream's, but the Muse replacements (browser reading instead of OpenCLI
   adapters, manual checks instead of script gates, document tools instead of
   `render_cv.py`, space-as-state writes, and parallel subagent judges) have not been

@@ -1,6 +1,6 @@
 # Space UX — what the candidate sees, taps, and understands
 
-> Added in v0.3.0. Requirements for any Job Hunt space (or other surface)
+> Added in v0.3.0; bounded/archive rules and the detail checklist in v0.4.0. Requirements for any Job Hunt space (or other surface)
 > built on this skill, and for how Muse talks about that space in chat.
 > The method rules in `SKILL.md` (honest reframing, no match score, three
 > independent judges, unverified postings never recommended, never apply
@@ -236,3 +236,111 @@ assessed, and are labelled provisional wherever shown.
 6. The whole journey works at phone width with thumb-reachable
    primary actions, and nothing anywhere implies an application was
    submitted or an employer contacted.
+
+## 10. Bounded views and the archive — design for January, not for empty
+
+An empty pipeline proves nothing. Every list must stay usable at 50+ roles,
+so bounds are designed in from the first role, with counts that always
+reconcile (active + archived = total; shown + hidden = stage count).
+
+- **Dashboard, current first.** Readiness (while dormant) or the current
+  next actions (once active) come before history. At most five next actions
+  and six deadlines on the dashboard, each labelled "showing X of Y" with a
+  way to see the rest. Nothing current is buried under closed roles.
+- **Pipeline by stage, bounded.** Each stage shows the first five roles
+  (sorted as below), then "Show more (N remaining)" in steps, with the stage
+  count always visible. A search/filter over title, company and location
+  covers the whole pipeline, and says how many roles match. Collapsed cards
+  stay collapsed; expanding one role never expands its neighbours.
+- **Sorting is stated, not mysterious.** Default order within a stage:
+  nearest parseable deadline first, then most recently updated; roles with
+  no deadline or an unparseable one are labelled as such, never silently
+  sorted last without a word. Editing a role must not make it jump
+  confusingly — if order changes, the card stays highlighted where it lands.
+- **Closed roles leave the current view.** Rejection, offer, withdrawal and
+  no-reply are final outcomes: recording one offers "Archive this role"
+  (reversible) in the same step. An interview is progress, not closure —
+  its next action is preparation, never "nothing to do". The Outcome stage
+  shows recent outcomes bounded like every stage; it is not a permanent
+  pile.
+- **Archive is grouped and searchable.** Archived roles sit collapsed,
+  grouped by final outcome (then by month), each group counted, showing at
+  most ten at a time with show-more, and searchable by title/company.
+  Deep links into an archived role open its group and card, focused and
+  highlighted, with a way back — a link into a closed container is a dead
+  end. Unarchiving returns the role to its stage, visibly.
+- **Inside a role, also bounded.** Latest assessment first with a count of
+  earlier assessments collapsed behind it (history is kept, not hidden or
+  silently overwritten); current CV draft with its round history summarised
+  (which rounds, which judges passed) rather than verdicts vanishing on a
+  new round; prep notes latest three first, older behind "show older (N)",
+  long notes collapsed; long assessment/draft text scrolls or collapses
+  within the card.
+- **Deadlines grouped.** Overdue / today–7 days / later / date-as-written
+  (unparseable, flagged), nearest first, bounded on the dashboard with the
+  total stated. Passed deadlines on still-active roles ask for a check
+  ("still open?") instead of reminding forever.
+- **Verdict review bounded.** Counts first; role links behind each count
+  show at most five with "and N more" opening the rest. The review never
+  becomes a comma-separated wall of every role ever assessed.
+- **Discovery cannot flood the file.** A run adds a stated maximum of new
+  roles, deduplicated by normalised URL (scheme, trailing slash and
+  tracking parameters ignored) and by title+company; manually added roles
+  get the same duplicate check with a warning, not a silent second copy.
+  A discovered role's location/company are only what the source stated —
+  never the search place dressed up as the posting's location.
+- **Payload stays bounded too.** Loading the space must not require every
+  draft, note and CV text ever saved; detail loads per role or is capped,
+  so the file stays fast in month six, not just week one.
+
+## 11. Detail acceptance checklist
+
+Before calling a space done, check each of these at phone width and with
+sandbox data (added, verified, then deleted — counts before/after equal):
+
+1. **Primary action obvious.** While dormant, CV upload (step 1) is the one
+   obvious action and sits where the checklist points, not buried mid-form;
+   manual search is demoted, guarded, and its confirmation states profile/CV
+   readiness; cancelling it changes nothing.
+2. **Readiness honest in detail.** "CV uploaded" and "extracted text
+   checked" are separate states; optional items (links) never read as
+   "not yet" failures; pre-filled defaults are never counted as confirmed
+   until saved; activation copy names the actual schedule day and what is
+   and is not agreed (reply watching, reminders, briefs).
+3. **Every field editable or explained.** Role title, company, location,
+   posting URL and salary-as-posted are correctable inline (discovery gets
+   them wrong); salary absent says "not stated in the posting"; source is
+   shown; dates are unambiguous. No dead-end fields.
+4. **Deletes name their target.** Role, CV file, prep note and outcome
+   confirmations name the exact item and what else goes with it
+   (assessments/draft/notes with a role). Archive explains reversibility.
+5. **Errors surface.** No swallowed save errors; a failed save says so at
+   the item and keeps the typed text. Forms validate visibly (URL shape,
+   title required) and, after adding a role, land on the new card
+   highlighted instead of closing into nowhere.
+6. **State never goes stale on screen.** Editors reflect changes made in
+   chat or elsewhere; unsaved edits are warned about, not overwritten;
+   focus is never stolen on page load, and deep links move focus to the
+   target heading with a way back. Highlights clear.
+7. **Labels match the skill.** One verdict vocabulary (§5) including the
+   "no verdict — could not read" state; an uncategorised assessment says
+   why; verdicts are never guessed from recommendation wording; interview
+   is labelled as progress wherever it appears as an outcome.
+8. **Empty states distinct and calm.** Each stage, archive, deadlines,
+   assessment, draft and prep list has its own empty copy saying what will
+   appear there and what (if anything) to do — encouraging, no pressure,
+   and dormant-period copy never implies the search has started.
+9. **Counts reconcile and nav carries them.** Section nav shows counts;
+   pipeline total, stage counts, archive count, deadline total and review
+   sample sizes agree with each other everywhere they appear.
+10. **Mobile and accessibility.** No horizontal overflow at phone width
+    (long titles, URLs, salaries and notes wrap; flex rows shrink);
+    tap targets ≈44px including text buttons and inline links; status
+    never colour-only; aria labels name the item, never a bare numeric id;
+    editors keep the item visible above the keyboard.
+11. **Copy has no stale facts.** No conversational leftovers ("you're
+    right…"), no example dates that expire, method links point at the
+    adapted skill actually in use, and profile defaults match the user's
+    stated targets (sectors, locations, general vs specialist roles) —
+    with discovery behaviour (which locations/sectors are actually
+    searched) stated exactly as implemented.
