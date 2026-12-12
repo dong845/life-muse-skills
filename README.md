@@ -22,7 +22,7 @@ goals, and scheduled work.
   plain-language explainers, and cross-linked sections. Browse, never buy.
   Markdown-only: no executable scripts are included.
 
-- [language-study-muse](language-study-muse/) — v0.1, Muse-native. A general
+- [language-study-muse](language-study-muse/) — v0.3, Muse-native. A general
   language-study skill for any learner and target language: profile-first
   intake and honest per-skill diagnosis, level-based curriculum, short daily
   lessons, passive-to-active vocabulary, correction with L1-transfer patterns,

@@ -1,6 +1,6 @@
 # Language Study — Expert Tutor, Active Vocabulary, Correct Pronunciation
 
-Version 0.2.0, Muse-native. Read `references/muse-native.md`,
+Version 0.3.0, Muse-native. Read `references/muse-native.md`,
 `references/pronunciation-protocol.md`, and `references/space-ux.md` with
 this file. The pronunciation
 protocol is not optional detail; it is a core correctness rule of this skill.
@@ -54,7 +54,7 @@ protocol is not optional detail; it is a core correctness rule of this skill.
   the item, deletes confirm in place, dashboard actions deep-link to the
   exact word/lesson/section, and every status (passive / learning / active,
   due, vanishing risk, diagnostic, error pattern, pronunciation manifest)
-  is explained in plain words where it appears. A confusing interface
+  is explained in plain words where it appears. Main views are bounded: Words shows only today/due/at-risk/new within a stated cap, everything else lives in a collapsed, grouped, searchable archive — paging or "show all" is not a fix, and the same rule covers lessons, corrections, logs, manifest, and error patterns. A confusing interface
   breaks the learning loop even when the curriculum is right.
 
 ## Choose the mode

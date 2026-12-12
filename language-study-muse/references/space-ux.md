@@ -250,3 +250,77 @@ data that does not pollute production records:
 8. Data preservation across an edit: lessons, vocabulary, progress, and
    native recordings counts are identical before and after a UX-only
    change, and the lesson schedule timing is untouched.
+
+## 10. Bounded main views — today in front, everything else archived
+
+Added in v0.3.0 after the learner's complaint that all words showed
+together. Paging an endless list is **not** a fix: "show 12 more / show
+all" still makes the main view the whole bank. Every growing collection
+follows the same shape:
+
+- **Words default = today's work only**, bounded (state the cap, e.g.
+  at most 8 cards): at-risk/overdue first, then due today, then words
+  captured today/new, sorted explicitly (most overdue first, then
+  language, then term). A plain line says "Showing X of Y due/at-risk/new
+  today — the other Z words are in the archive below." Review rounds stay
+  small (up to 6) and use the same order everywhere.
+- **Archive = everything else** (not due today, already done/active, older
+  days), collapsed by default, grouped by date and filterable by
+  language + status, searchable across term/meaning/gloss/collocations/
+  source/level band. Groups expand one at a time; search results are
+  themselves bounded with a count, never "show all". No archive item is
+  deleted, hidden from counts, or stripped of history.
+- **Same rule everywhere**: lessons (today + a bounded unfinished set,
+  older done in archive), corrections and practice logs (today bounded,
+  previous days archived), pronunciation manifest and recording credits
+  (collapsed/searchable, not a wall of entries; collapsing credits never
+  changes recordings or protocol), error patterns (top few + searchable
+  archive), level-audit item lists and topics covered (collapsed,
+  grouped, searchable). If a list can grow daily, its default view has a
+  stated cap.
+- **Deep links open the archive when needed**: a count chip (passive/
+  learning/active), a pattern, or a specific old word/lesson lands on that
+  exact item — archive opened, its group expanded, card highlighted,
+  produce/edit box reachable, with a way back. A link that dumps the
+  learner at a tab top or into an unfiltered endless list is a defect.
+- **Counts never lie by omission**: no silent server caps (e.g. newest
+  200/300) behind "total", streak, minutes, or archive counts; if data is
+  capped, the surface says so. Filtered counts say what they are filtered
+  by; empty states distinguish "none yet", "none today", "none match this
+  search/filter", and "archive empty".
+- **Dates in the learner's timezone**, with year when not the current
+  month; "today" boundaries, greeting, streak and done-today all use that
+  timezone, not UTC or device defaults. Sorting is stated where it matters
+  and identical between Today, review, and Words.
+
+### Detail acceptance checklist (run every audit, phone width)
+
+1. Bounded defaults: open each tab fresh — Words shows only today/due/
+   at-risk/new within its cap; lessons, corrections, logs, manifest,
+   credits, patterns, audit lists, topics are bounded or collapsed.
+   No "show all" anywhere.
+2. Archive: expand, search (including no-match), filter by language and
+   status, expand one date group, collapse again; counts match the
+   unfiltered totals; deep link to an archived item opens its group.
+3. Every button/label/status explained in plain words at point of use;
+   no jargon ("canonical state", "pipeline") without plain version; one
+   obvious primary action per screen; chat-vs-space stated once, clearly.
+4. Inline edit at the item (word/lesson/correction/log/profile field),
+   focus lands in editor, cancel truly discards (reopening shows saved
+   values), save returns focus/scroll to the item; delete confirms naming
+   the item and its history; duplicate capture is detected or explained.
+5. Forms validate visibly (empty, non-numeric/zero/negative minutes,
+   dictation checked with no attempt, stale results cleared when input or
+   language changes); logging only after real practice, minutes honest.
+6. Mobile 320–390px: six tabs + due badge fit without overflow or
+   truncation of the active label; long terms/titles wrap; touch targets
+   and focus outlines visible; status never colour-only; icon-only
+   buttons have text labels for screen readers.
+7. Honest labels: level bands fit the track (no B2 chunks sold as C2, no
+   A1 words sold as B1 steps), stale dates/copy/version numbers fixed,
+   links checked, pronunciation protocol and native recordings untouched
+   by UX-only changes.
+8. Preservation: record counts before/after (lessons, vocab by status,
+   logs, corrections, profile fields, pronunciation items) — identical
+   for a UX-only change; schedule unchanged; verify with sandbox data,
+   never by polluting the learner's records.
