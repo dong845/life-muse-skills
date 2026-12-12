@@ -6,7 +6,7 @@ goals, and scheduled work.
 
 ## Skills
 
-- [job-hunt-muse](job-hunt-muse/) — v0.3, Muse-native. A job hunt agent skill, adapted from
+- [job-hunt-muse](job-hunt-muse/) — v0.4, Muse-native. A job hunt agent skill, adapted from
   [addsumtech/job-hunt](https://github.com/addsumtech/job-hunt) v1.6.3.
   Five modes: discover, assess, apply, prepare, interview, in a space with a
   readiness checklist for a dormant start, inline editing, plain-language
@@ -14,7 +14,7 @@ goals, and scheduled work.
   experience, no invented match scores. Markdown-only:
   no executable scripts are included.
 
-- [travel-buddy-muse](travel-buddy-muse/) — v0.3, Muse-native. A travel decision
+- [travel-buddy-muse](travel-buddy-muse/) — v0.4, Muse-native. A travel decision
   skill, adapted from [dong845/travel-buddy](https://github.com/dong845/travel-buddy)
   v3.0.0. Where before what: hard-filtered destinations, one-tap promote to a
   draft trip, a draft checkpoint, then a sourced day-by-day plan checked by
