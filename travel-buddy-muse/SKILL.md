@@ -1,6 +1,6 @@
 # Travel Buddy — Where, Draft, Checked Plan
 
-Version 0.3.0, Muse-native. Read `references/muse-native.md` and
+Version 0.4.0, Muse-native. Read `references/muse-native.md` and
 `references/space-ux.md` with this file. The first holds the Travel Agent space
 actions, the independent-checker procedure, the proactive pipeline, and the
 learning loop; the second holds the traveller-facing journey, the space UX
@@ -181,6 +181,24 @@ requirements, not decoration. Detail in `references/space-ux.md`.
 - **Mobile-friendly:** single column, thumb-reachable primary actions,
   large tap targets, day-by-day collapsed by day with the relevant day
   open, decision first and evidence one tap deeper.
+
+- **Bounded views, current first, old archived.** The main view of every
+  tab shows only what is current: the next or ongoing trip first on the
+  dashboard, today's day open in an itinerary, open checklist items before
+  done ones, the live shortlist in Discover. Anything that can grow —
+  past/finished trips, rejected or promoted candidates, journal entries,
+  wishlist places, itinerary items, checklist items, budget lines, brief
+  suggestions and sources — is bounded: grouped (by year, month, day,
+  category, or status), collapsed or paginated with an honest
+  "Showing X of Y" count, and searchable/filterable once it passes one
+  screen. Finished, rejected, promoted, and done items move to a clearly
+  labelled archive/history group; they are never deleted to tidy up and
+  never left mixed into the current list. No endless lists anywhere.
+  Counts in headings and next-actions must match the data exactly, and a
+  deferred decision (a shortlist the traveller said they will pick from
+  later) is shown as parked, never pushed as a next action. Full rules
+  and the detail acceptance checklist are in `references/space-ux.md`
+  §9–§10.
 
 ## Destination recommendation is the starting point
 

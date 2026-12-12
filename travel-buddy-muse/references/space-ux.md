@@ -1,6 +1,6 @@
 # Space UX — what the traveller sees, taps, and understands
 
-> Added in v0.3.0. These are requirements for any Travel Agent space (or other
+> Added in v0.3.0; bounded views and the detail checklist added in v0.4.0. These are requirements for any Travel Agent space (or other
 > surface) built on this skill, and for how Muse talks about that space in
 > chat. They exist because a correct plan in a confusing interface still
 > fails the traveller: if Edit opens somewhere unexpected, if there is no
@@ -270,3 +270,118 @@ Before calling a space ready, walk these as the traveller would:
    primary actions.
 6. Nothing anywhere implies a booking that the traveller did not make, and
    no unchecked claim lost its label on any surface.
+
+## 9. Bounded views — current first, old archived, no endless lists
+
+A traveller's record only grows: trips finish, shortlists accumulate,
+journal entries pile up. A main view that renders everything ever saved
+buries today under history and is a defect, however correct each card is.
+Requirements:
+
+- **Current first on every main view.** Dashboard: the next or ongoing
+  trip is the first substantive block, before explainers and suggestions;
+  at most one primary next action, plus at most two secondary ones.
+  Itinerary: today (or the next upcoming day) open, other days collapsed
+  by day. Checklist: open items first; done items collapsed under
+  "Done (N)". Discover: the live shortlist only. Places: wishlist
+  (future) before journal (past), or tabs/anchors that make the split
+  obvious without scrolling past history.
+- **Everything that can grow is bounded.** Past/finished trips, rejected
+  and promoted/selected candidates, journal entries, wishlist places,
+  itinerary items, checklist items, budget lines, research-brief
+  sections/suggestions/sources, and map pins: show a bounded first group
+  (for example next 5 trips, current month of candidates, latest 10
+  journal entries), then "Show more" / pagination with an honest
+  "Showing X of Y" count. Never render an unbounded list because today's
+  data happens to be small.
+- **Archive, don't delete, don't mix.** Finished trips go under
+  "Past trips" grouped by year; rejected candidates under a collapsed
+  "Rejected — and why (N)"; promoted candidates leave the live shortlist
+  (shown as a one-line link to their trip, or in an archive group);
+  done checklist items collapse; stale briefs show their research date
+  and collapse behind their summary. Archiving is a view rule, not a
+  data change: nothing is deleted or re-statused to tidy a list.
+- **Grouped and searchable at scale.** Once a collection passes roughly
+  one screen (about 10 items), it gets grouping (year, month, day,
+  category, status) and a search/filter that matches name, place, and
+  notes, with a distinct "no matches for '<query>'" empty state that
+  offers to clear the search. Deep links to an item inside a collapsed
+  or paginated group must expand/reveal that group and highlight the
+  item — a link that lands on a hidden item is broken.
+- **Counts are exact and labelled.** Heading and next-action counts match
+  the underlying data and say what they count ("7 shortlisted of 8
+  candidates", "checklist 1 of 2 done"). A count that silently excludes
+  a status is a defect. Readiness copy names what it counts ("2 of 13
+  itinerary plans booked"), never a bare fraction.
+- **Parked means parked.** A shortlist, wishlist, or profile the
+  traveller explicitly deferred ("I'll pick a month and budget later")
+  is presented as saved-and-waiting, not as a pushed next action, and
+  never with "start with X, tap Make this a trip" pressure. One calm
+  line with a link is enough; the next action belongs to the nearest
+  real trip.
+- **Empty states are distinct.** No trips yet, no candidates yet,
+  wishlist empty but journal full, journal empty but wishlist full,
+  checklist complete, search with no matches, and load failure are
+  different states with different copy and a next step each. A section
+  with nothing in it says so in one line instead of vanishing (unless
+  the whole tab explains the split at the top).
+- **Sorting is stated and stable.** Trips by start date (undated drafts
+  after dated trips, newest first within the group), candidates by rank
+  then month, journal newest first, wishlist alphabetical or by added
+  date — whichever is chosen, the order is deterministic, ties broken
+  explicitly, and "first" items referenced in copy (next trip, first
+  candidate) come from that same sorted order, not raw storage order.
+
+## 10. Detail acceptance checklist
+
+Careless details destroy trust faster than missing features. Before
+calling a space ready, verify each of these against the real data:
+
+1. **Data preserved, counts proven.** Record counts before and after any
+   rebuild or test: trips, candidates by status, wishlist, journal,
+   itinerary items and checklist items per trip. They match exactly, or
+   every difference is named and intended. Sandbox promote/edit/delete
+   tests are fully undone (test trip removed, candidate restored to its
+   prior status) and re-counted; a leftover test trip is pollution.
+2. **Dates and weekdays verified.** Every displayed date, weekday,
+   countdown, and "today/tomorrow" label is computed from the stored
+   date in the traveller's timezone and spot-checked (for example a
+   Saturday outing and a Friday–Sunday flight). Past trips never show a
+   future countdown; ongoing trips say so; undated drafts say "dates not
+   set", never a guessed month as a date.
+3. **No duplicates, no silent failures.** Promote, add-to-checklist,
+   add-place, and add-candidate are idempotent or warn on an exact
+   duplicate. Every mutation surfaces its error in place; a swallowed
+   error (toggle, delete, save) that leaves the UI lying is a defect.
+4. **Deletes confirm by name.** Every remove/delete — trip, item,
+   checklist item, place, candidate — confirms in place naming the exact
+   item and what else goes with it. No one-tap destructive icon buttons.
+5. **Forms validate honestly.** End before start, negative or fractional
+   travellers, invalid currency codes, malformed money (including
+   European decimal commas), and empty required fields are caught with
+   plain messages before saving; invalid values can never crash a
+   render (for example currency formatting).
+6. **Focus, scroll, and highlight restore.** Edit opens at the item,
+   focused, identified; save/cancel return to the same item and scroll
+   position; back returns to the previous view and position; deep links
+   land on the exact item, expanded and highlighted. One editor at a
+   time; unsaved changes are never silently discarded.
+7. **Copy is current and consistent.** Labels for the same status match
+   everywhere (card, detail, chat); no stale counts, months, or
+   "start with…" copy survive a data change; explainers match what the
+   buttons actually do; chat-vs-space responsibilities are stated once,
+   plainly, where the traveller lands.
+8. **Mobile and accessibility probe.** Phone-width render with no
+   horizontal overflow, no clipped primary actions, tap targets at
+   least about 40px, status never colour-only, aria labels naming the
+   item they act on, and keyboard focus visible. Verify with a real
+   probe/screenshot, not by assumption.
+9. **Bounded-view walk.** With current data and with an imagined 10x
+   dataset, every list in §9 stays bounded, grouped, searchable, and
+   archived correctly; the current trip/day/open items are reachable
+   without scrolling past history.
+10. **Honest limits stated.** Anything not verified live (prices, entry
+    rules, availability) keeps its unchecked label; anything not tested
+    (a flow, a viewport, a restore) is reported as untested, not implied
+    to pass. Browse, never buy; no bookings, watches, or reminders are
+    created unasked.

@@ -1,6 +1,6 @@
 # travel-buddy-muse — the travel-buddy skill, adapted for Muse
 
-Version 0.3.0, Muse-native. A Markdown-only adaptation of
+Version 0.4.0, Muse-native. A Markdown-only adaptation of
 [dong845/travel-buddy](https://github.com/dong845/travel-buddy) (v3.0.0, commit
 `3b7e8ed`, MIT) for Muse. It decides where to go before planning what to do:
 candidates with hard filters and rejected options with reasons, then a quick
@@ -8,6 +8,23 @@ draft the traveller can accept or reject, then a full sourced day-by-day plan
 checked by independent checkers. Browse, never buy.
 
 ## Changelog
+
+### v0.4.0 — bounded views and detail discipline
+
+- **Current first, old archived, no endless lists.** Every main view is
+  bounded: next/ongoing trip first, today's itinerary day open, open
+  checklist items before done ones, live shortlist in Discover. Past
+  trips, rejected/promoted candidates, journal, wishlist, itinerary,
+  checklist, budget lines, and brief suggestions/sources are grouped,
+  collapsed or paginated with honest "Showing X of Y" counts, and
+  searchable once they pass one screen (`references/space-ux.md` §9).
+- **Detail acceptance checklist.** Counts, dates/weekdays, sorting,
+  duplicates, named delete confirmations, distinct empty states, form
+  validation, focus/scroll restore, deep-link highlighting, stale copy,
+  and no-pushing deferred decisions are checked before a space is called
+  ready (§10). Sandbox promote/edit tests must be fully undone and counts
+  verified before/after, so test data never pollutes the traveller's
+  record.
 
 ### v0.3.0 — traveller-experience refactor
 

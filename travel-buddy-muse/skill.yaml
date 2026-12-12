@@ -3,4 +3,4 @@ title: "Travel Buddy for Muse"
 description: "Decide where to go before planning what to do: hard-filter destinations, promote a candidate to a draft trip in one tap, draft checkpoint, then build a sourced and independently checked day-by-day trip in the Travel Agent space. Browse, never buy."
 category: "Travel"
 include_in_prompt: false
-version: "0.3.0"
+version: "0.4.0"
